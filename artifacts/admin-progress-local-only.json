@@ -1,0 +1,2009 @@
+{
+  "schema": "TAKY_MOBILE_ADMIN_PROGRESS_SNAPSHOT_V1",
+  "generatedAt": "2026-11-06T10:23:38.820770+00:00",
+  "counts": {
+    "projects": 9,
+    "work": 10,
+    "blocked": 2,
+    "review": 6,
+    "aiJobsUnbound": 5,
+    "aiJobsLinked": 5,
+    "aiJobsReviewerUnassigned": 9,
+    "aiJobsSignedTransportOnly": 7,
+    "aiJobsSignedExecutionEvidence": 0,
+    "aiJobsLocalSourceVerifiedNotDone": 1,
+    "aiJobsIndependentlyComplete": 0,
+    "aiJobsSignedHandoffState": "EXACT_SIGNED_HANDOFFS_RECONCILED_NOT_COMPLETION",
+    "sourceHeadGuardStatus": "PASS_STATIC_ONLY_HEAD_BROWSER_NOT_PROVEN",
+    "headModifiedReachableSources": 0,
+    "runtimeAssetsChecked": 290,
+    "runtimeAssetsMissing": 0,
+    "runtimeAssetsUnversioned": 0,
+    "open": 2,
+    "verified": 0,
+    "backlogTasks": 53,
+    "backlogP0Unverified": 19,
+    "backlogApprovalRequired": 10
+  },
+  "coverage": {
+    "historicalChats": 21,
+    "octoberNativeChats": 0
+  },
+  "pipeline": {
+    "notionTotal": 224,
+    "siteWatchRawProvenanceSources": 145,
+    "siteWatchCodexEvidenceCandidates": 16,
+    "siteWatchFormalBilateralComplete": 0,
+    "siteWatchFinalOwnerApproval": 0,
+    "siteWatchGateState": "SITE_RAW_AND_CODEX_CANDIDATES_NOT_FORMALLY_APPROVED",
+    "notionTextStaged": 162,
+    "notionTextHolds": 62,
+    "mediaVerifiedReferences": 978,
+    "mediaMissingReferences": 9,
+    "gptFrozen": false,
+    "claudeFrozen": false,
+    "crossFrozen": false,
+    "codexFrozen": false,
+    "userApprovalRequiredForModel": true,
+    "trustReferencesVerified": 12,
+    "trustReferencesTotal": 13,
+    "trustHoldRequests": 449,
+    "trustHistoricalResults": 6,
+    "trustCandidateAgeHours": 327.9,
+    "trustCandidateOnly": true,
+    "logicalDuplicateUrls": 94,
+    "identicalEvidenceDuplicateCandidates": 29,
+    "differentRawDuplicateHolds": 65,
+    "duplicateCandidateAgeHours": 327.9
+  },
+  "systemGates": {
+    "schema": "TAKY_SYSTEM_GATE_DERIVED_V1",
+    "state": "HOLD_NOT_RELEASE_VERIFIED",
+    "authority": "DERIVED_OBSERVER_ONLY_NOT_CURRENT",
+    "completionVerified": false,
+    "canAutoPromote": false,
+    "headGuardState": "PASS_STATIC_ONLY_HEAD_BROWSER_NOT_PROVEN",
+    "qaSource": "LOCAL_SYNTHETIC_QA_RECEIPT_NOT_PRODUCTION",
+    "qaBasisMode": "deep",
+    "qaBasisFinishedAt": "2026-11-01T12:05:44.064Z",
+    "gates": [
+      {
+        "id": "CURRENT_AUTHORITY",
+        "state": "HOLD",
+        "observedUnresolved": 0,
+        "secondaryUnresolved": 0,
+        "tertiaryUnresolved": null,
+        "nextCode": "RECONCILE_CURRENT_WITH_OBSERVED_WIP",
+        "verified": false
+      },
+      {
+        "id": "WORK_ID_OWNERSHIP",
+        "state": "HOLD",
+        "observedUnresolved": 143,
+        "secondaryUnresolved": 5,
+        "tertiaryUnresolved": null,
+        "nextCode": "LINK_EXACT_ORIGINAL_WORK_AND_OUTPUT_REFS",
+        "verified": false
+      },
+      {
+        "id": "AI_INDEPENDENT_REVIEW",
+        "state": "HOLD",
+        "observedUnresolved": 9,
+        "secondaryUnresolved": null,
+        "tertiaryUnresolved": null,
+        "nextCode": "VERIFY_INDEPENDENT_EXECUTOR_REVIEW_RECEIPTS",
+        "verified": false
+      },
+      {
+        "id": "HEAD_REPRODUCIBILITY",
+        "state": "HOLD",
+        "observedUnresolved": 0,
+        "secondaryUnresolved": 0,
+        "tertiaryUnresolved": null,
+        "nextCode": "REPLAY_HEAD_WITH_VERSIONED_RUNTIME_ASSETS",
+        "verified": false
+      },
+      {
+        "id": "RAW_TO_FORMING",
+        "state": "HOLD",
+        "observedUnresolved": 4,
+        "secondaryUnresolved": null,
+        "tertiaryUnresolved": null,
+        "nextCode": "PROVE_SAME_RAW_INDEPENDENT_ANALYSIS_CROSS_REVIEW",
+        "verified": false
+      },
+      {
+        "id": "PRODUCT_RELEASE_QA",
+        "state": "HOLD",
+        "observedUnresolved": 17,
+        "secondaryUnresolved": 1,
+        "tertiaryUnresolved": 10,
+        "nextCode": "PROVE_REAL_DEVICE_QA_AND_RELEASE_APPROVAL",
+        "verified": false
+      }
+    ]
+  },
+  "executionFocus": {
+    "schema": "TAKY_OUTCOME_EXECUTION_FOCUS_DERIVED_V1",
+    "state": "THREE_LANES_REQUIRE_EVIDENCE",
+    "authority": "READ_ONLY_DERIVED_FROM_REGISTERED_CURRENT_AND_RECEIPTS",
+    "userOutcomeVerified": false,
+    "modelCalls": 0,
+    "filesApplied": 0,
+    "lanes": [
+      {
+        "id": "RESTORE_AUTHORITY_AND_WORK_OWNERSHIP",
+        "outcome": "Verified original CURRENT/owner/WORK_ID links without displacing other active work",
+        "observedBlockers": {
+          "staleProjects": [],
+          "unboundAiJobs": 5
+        },
+        "nextAction": "MATCH_ORIGINAL_WORK_AND_OUTPUT_REFS_THEN_REBIND_PROJECT_CURRENT_BY_OWNER",
+        "registeredTasks": [
+          {
+            "id": "CLN-001",
+            "state": "IMPLEMENTING",
+            "unresolvedDependencies": [],
+            "externalDependenciesRequireOwnerEvidence": [
+              "filesystem-inventory",
+              "path-registry"
+            ],
+            "registeredEvidenceReferences": 167,
+            "outcomeVerified": false
+          },
+          {
+            "id": "CLN-002",
+            "state": "IMPLEMENTING",
+            "unresolvedDependencies": [
+              "CLN-001"
+            ],
+            "externalDependenciesRequireOwnerEvidence": [],
+            "registeredEvidenceReferences": 172,
+            "outcomeVerified": false
+          },
+          {
+            "id": "INT-001",
+            "state": "IMPLEMENTING",
+            "unresolvedDependencies": [
+              "CLN-002"
+            ],
+            "externalDependenciesRequireOwnerEvidence": [],
+            "registeredEvidenceReferences": 76,
+            "outcomeVerified": false
+          }
+        ],
+        "verified": false,
+        "autoPromote": false,
+        "approvalChangesAllowed": false
+      },
+      {
+        "id": "PROVE_ONE_REAL_PRODUCT_USER_OUTCOME",
+        "outcome": "An existing app's working end-to-end user scenario with real assets and acceptance evidence",
+        "observedBlockers": {
+          "qaBasis": "deep",
+          "qaOpenGaps": 17,
+          "productionVerified": false
+        },
+        "nextAction": "SELECT_EXISTING_PRODUCT_SCENARIO_FROM_CURRENT_RUN_E2E_AND_INDEPENDENT_REVIEW",
+        "registeredTasks": [
+          {
+            "id": "INT-002",
+            "state": "IMPLEMENTING",
+            "unresolvedDependencies": [
+              "CLN-002"
+            ],
+            "externalDependenciesRequireOwnerEvidence": [],
+            "registeredEvidenceReferences": 14,
+            "outcomeVerified": false
+          },
+          {
+            "id": "INT-003",
+            "state": "IMPLEMENTING",
+            "unresolvedDependencies": [
+              "CLN-002"
+            ],
+            "externalDependenciesRequireOwnerEvidence": [],
+            "registeredEvidenceReferences": 3,
+            "outcomeVerified": false
+          },
+          {
+            "id": "FAMILY-DURABLE-001",
+            "state": "IMPLEMENTING",
+            "unresolvedDependencies": [],
+            "externalDependenciesRequireOwnerEvidence": [
+              "Existing Learning OS ownership map",
+              "Central user-data endpoint",
+              "SIEZEALL role map and ACL safety",
+              "Ready current capture+Planner bridge"
+            ],
+            "registeredEvidenceReferences": 62,
+            "outcomeVerified": false
+          }
+        ],
+        "verified": false,
+        "autoPromote": false,
+        "approvalChangesAllowed": false
+      },
+      {
+        "id": "COMPLETE_ORIGINAL_SOURCE_TO_CONSUMER_PROOF",
+        "outcome": "The same captured original source independently analysed and traced into a real consumer",
+        "observedBlockers": {
+          "gptFrozen": false,
+          "claudeFrozen": false,
+          "crossFrozen": false,
+          "codexFrozen": false
+        },
+        "nextAction": "RESOLVE_SOURCE_ORIGIN_AND_INDEPENDENT_REVIEW_BEFORE_ADOPTION",
+        "registeredTasks": [
+          {
+            "id": "OPS-001",
+            "state": "IMPLEMENTING",
+            "unresolvedDependencies": [
+              "CLN-001"
+            ],
+            "externalDependenciesRequireOwnerEvidence": [],
+            "registeredEvidenceReferences": 84,
+            "outcomeVerified": false
+          }
+        ],
+        "verified": false,
+        "autoPromote": false,
+        "approvalChangesAllowed": false,
+        "sourceEvidenceState": "SOURCE_LANE_NOT_CHECKED_DUE_PRODUCT_CONTRACT_HOLD"
+      }
+    ],
+    "userApprovalRequiredForExternalEffects": true,
+    "observedLocalOutcome": {
+      "state": "LOCAL_PRODUCT_PROOF_INVALID_OR_STALE_HOLD",
+      "sourceQuoteUnitsVerified": null,
+      "productTaskStates": null,
+      "userOutcomeVerified": false,
+      "portfolioOwnerBindingVerified": false,
+      "approvalGranted": false,
+      "productLaneState": "PRODUCT_EVIDENCE_INVALID_HOLD",
+      "sourceLaneState": "SOURCE_LANE_NOT_CHECKED_DUE_PRODUCT_CONTRACT_HOLD"
+    }
+  },
+  "backlog": [
+    {
+      "id": "CLN-001",
+      "title": "Inventory duplicate folders, retired paths, live Git worktrees and external references",
+      "category": "POST_CLEANUP",
+      "priority": "P0",
+      "status": "IMPLEMENTING",
+      "phase": "AFTER_CLEANUP",
+      "approvalRequired": false,
+      "dependencies": [],
+      "unresolvedDependencies": [],
+      "externalDependencyCount": 2,
+      "evidenceReferenceCount": 167,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "CLN-002",
+      "title": "Verify canonical CURRENT, owner and archived revisions without duplicates",
+      "category": "POST_CLEANUP",
+      "priority": "P0",
+      "status": "IMPLEMENTING",
+      "phase": "AFTER_CLEANUP",
+      "approvalRequired": false,
+      "dependencies": [
+        "CLN-001"
+      ],
+      "unresolvedDependencies": [
+        "CLN-001"
+      ],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 172,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "MCP-001",
+      "title": "Audit connected MCP inventory and effective permissions; avoid installing redundant tools",
+      "category": "MCP",
+      "priority": "P1",
+      "status": "NOT_STARTED",
+      "phase": "ASSESS",
+      "approvalRequired": false,
+      "dependencies": [
+        "CLN-001"
+      ],
+      "unresolvedDependencies": [
+        "CLN-001"
+      ],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 1,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "MCP-002",
+      "title": "Verify Remote Desktop Commander paths, shell reliability and CPU limits",
+      "category": "MCP",
+      "priority": "P0",
+      "status": "IMPLEMENTING",
+      "phase": "ASSESS",
+      "approvalRequired": false,
+      "dependencies": [
+        "CLN-001"
+      ],
+      "unresolvedDependencies": [
+        "CLN-001"
+      ],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 6,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "MCP-003",
+      "title": "Check Drive and GitHub connector access vs local source authority; minimize remote calls",
+      "category": "MCP",
+      "priority": "P1",
+      "status": "NOT_STARTED",
+      "phase": "ASSESS",
+      "approvalRequired": false,
+      "dependencies": [
+        "MCP-001"
+      ],
+      "unresolvedDependencies": [
+        "MCP-001"
+      ],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 0,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "SKL-001",
+      "title": "Catalog Claude and Codex skills; trigger rules, compatibility and necessity gate",
+      "category": "SKILLS",
+      "priority": "P1",
+      "status": "NOT_STARTED",
+      "phase": "AFTER_CLEANUP",
+      "approvalRequired": false,
+      "dependencies": [
+        "CLN-001",
+        "CLN-002"
+      ],
+      "unresolvedDependencies": [
+        "CLN-001",
+        "CLN-002"
+      ],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 3,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "SKL-002",
+      "title": "Evaluate Agent Reach and Graft only after directory cleanup; record exact utility and adoption decision",
+      "category": "SKILLS",
+      "priority": "P2",
+      "status": "NOT_STARTED",
+      "phase": "AFTER_CLEANUP",
+      "approvalRequired": false,
+      "dependencies": [
+        "CLN-001"
+      ],
+      "unresolvedDependencies": [
+        "CLN-001"
+      ],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 0,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "INT-001",
+      "title": "Connect WORK_ID task manifests with shared GPT Claude Codex handoffs",
+      "category": "INTEGRATION",
+      "priority": "P0",
+      "status": "IMPLEMENTING",
+      "phase": "IMPLEMENT",
+      "approvalRequired": false,
+      "dependencies": [
+        "CLN-002"
+      ],
+      "unresolvedDependencies": [
+        "CLN-002"
+      ],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 76,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "INT-002",
+      "title": "Bind UI gallery to real approval evidence, Visual ID and app screen state",
+      "category": "INTEGRATION",
+      "priority": "P0",
+      "status": "IMPLEMENTING",
+      "phase": "IMPLEMENT",
+      "approvalRequired": false,
+      "dependencies": [
+        "CLN-002"
+      ],
+      "unresolvedDependencies": [
+        "CLN-002"
+      ],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 14,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "INT-003",
+      "title": "Bind script, pronunciation, voice samples, approvals and runtime audio events",
+      "category": "INTEGRATION",
+      "priority": "P0",
+      "status": "IMPLEMENTING",
+      "phase": "IMPLEMENT",
+      "approvalRequired": false,
+      "dependencies": [
+        "CLN-002"
+      ],
+      "unresolvedDependencies": [
+        "CLN-002"
+      ],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 3,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "GATE-001",
+      "title": "Enforce no GitHub push, Netlify deploy or paid API without explicit approval",
+      "category": "INTEGRATION",
+      "priority": "P0",
+      "status": "IMPLEMENTING",
+      "phase": "IMPLEMENT",
+      "approvalRequired": false,
+      "dependencies": [
+        "INT-001"
+      ],
+      "unresolvedDependencies": [
+        "INT-001"
+      ],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 35,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "OPS-001",
+      "title": "After cleanup, audit observer and local collector stage coverage and rate/CPU limits",
+      "category": "TOOLS",
+      "priority": "P0",
+      "status": "IMPLEMENTING",
+      "phase": "ASSESS",
+      "approvalRequired": false,
+      "dependencies": [
+        "CLN-001"
+      ],
+      "unresolvedDependencies": [
+        "CLN-001"
+      ],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 84,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "UPD-001",
+      "title": "Inspect SIEZEALL 03_UPDATES ACL; block unsafe publishing; remediation needs separate user approval",
+      "category": "INTEGRATION",
+      "priority": "P0",
+      "status": "BLOCKED",
+      "phase": "AFTER_APPROVAL",
+      "approvalRequired": true,
+      "dependencies": [],
+      "unresolvedDependencies": [],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 1,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "UPD-002",
+      "title": "Specify authenticated read-only catalog/blob API and publisher signature key lifecycle",
+      "category": "INTEGRATION",
+      "priority": "P0",
+      "status": "NOT_STARTED",
+      "phase": "AFTER_APPROVAL",
+      "approvalRequired": true,
+      "dependencies": [
+        "UPD-001"
+      ],
+      "unresolvedDependencies": [
+        "UPD-001"
+      ],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 0,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "UPD-003",
+      "title": "Define additive manifest V2 validator and preserve existing V1 PASS regression",
+      "category": "INTEGRATION",
+      "priority": "P0",
+      "status": "IMPLEMENTING",
+      "phase": "AFTER_APPROVAL",
+      "approvalRequired": true,
+      "dependencies": [
+        "UPD-002"
+      ],
+      "unresolvedDependencies": [
+        "UPD-002"
+      ],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 2,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "UPD-004",
+      "title": "TITLE_REDACTED",
+      "category": "INTEGRATION",
+      "priority": "P0",
+      "status": "NOT_STARTED",
+      "phase": "AFTER_APPROVAL",
+      "approvalRequired": true,
+      "dependencies": [
+        "UPD-002",
+        "UPD-003"
+      ],
+      "unresolvedDependencies": [
+        "UPD-002",
+        "UPD-003"
+      ],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 0,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "UPD-005",
+      "title": "Verify iOS/Android/desktop offline/rollback, SW cache namespace, hashes, scope, no GitHub/Netlify update calls",
+      "category": "INTEGRATION",
+      "priority": "P1",
+      "status": "NOT_STARTED",
+      "phase": "AFTER_APPROVAL",
+      "approvalRequired": true,
+      "dependencies": [
+        "UPD-004"
+      ],
+      "unresolvedDependencies": [
+        "UPD-004"
+      ],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 0,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "UPD-006",
+      "title": "Connect UI Visual ID, approved voice events and expansion pack ownership to no-deploy package registry",
+      "category": "INTEGRATION",
+      "priority": "P1",
+      "status": "NOT_STARTED",
+      "phase": "AFTER_APPROVAL",
+      "approvalRequired": true,
+      "dependencies": [
+        "UPD-003"
+      ],
+      "unresolvedDependencies": [
+        "UPD-003"
+      ],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 0,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "FAMILY-DURABLE-001",
+      "title": "End-to-end family homework/calendar/progress durable record sync to Planner and learning loop (single owner, no duplicate engines)",
+      "category": "INTEGRATION",
+      "priority": "P0",
+      "status": "IMPLEMENTING",
+      "phase": "IMPLEMENT_AFTER_AUTHORITY_REBIND",
+      "approvalRequired": false,
+      "dependencies": [],
+      "unresolvedDependencies": [],
+      "externalDependencyCount": 4,
+      "evidenceReferenceCount": 62,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "CLN-003",
+      "title": "TITLE_REDACTED",
+      "category": "POST_CLEANUP",
+      "priority": "P0",
+      "status": "VERIFIED",
+      "phase": "CLEANUP_SAFE_RECONCILIATION",
+      "approvalRequired": false,
+      "dependencies": [
+        "CLN-001"
+      ],
+      "unresolvedDependencies": [
+        "CLN-001"
+      ],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 1,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "CLN-004",
+      "title": "TITLE_REDACTED",
+      "category": "POST_CLEANUP",
+      "priority": "P1",
+      "status": "IMPLEMENTING",
+      "phase": "CLEANUP_SAFE_RECONCILIATION",
+      "approvalRequired": false,
+      "dependencies": [
+        "CLN-001"
+      ],
+      "unresolvedDependencies": [
+        "CLN-001"
+      ],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 11,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "CLN-005",
+      "title": "TITLE_REDACTED",
+      "category": "POST_CLEANUP",
+      "priority": "P1",
+      "status": "IMPLEMENTING",
+      "phase": "CLEANUP_SAFE_RECONCILIATION",
+      "approvalRequired": false,
+      "dependencies": [
+        "CLN-001"
+      ],
+      "unresolvedDependencies": [
+        "CLN-001"
+      ],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 16,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "CLN-006",
+      "title": "Identify HNS Drive TAKY/TEMP actual owner and use; reconcile locked 4-group layout without blind deletion/migration",
+      "category": "POST_CLEANUP",
+      "priority": "P0",
+      "status": "NOT_STARTED",
+      "phase": "CLEANUP_SAFE_RECONCILIATION",
+      "approvalRequired": true,
+      "dependencies": [
+        "CLN-002"
+      ],
+      "unresolvedDependencies": [
+        "CLN-002"
+      ],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 3,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "CLN-007",
+      "title": "Recover verified user approvals/Visual IDs into WORKBENCH approval gate and final candidate UI before any asset relocation",
+      "category": "POST_CLEANUP",
+      "priority": "P0",
+      "status": "IMPLEMENTING",
+      "phase": "CLEANUP_SAFE_RECONCILIATION",
+      "approvalRequired": false,
+      "dependencies": [
+        "INT-002"
+      ],
+      "unresolvedDependencies": [
+        "INT-002"
+      ],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 15,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "CLN-008",
+      "title": "Reconcile C2S 134, HANDOFF 62, HISTORY 63 direct records against CURRENT by namespace/revisions; no bulk deletion from counts",
+      "category": "POST_CLEANUP",
+      "priority": "P1",
+      "status": "IMPLEMENTING",
+      "phase": "CLEANUP_SAFE_RECONCILIATION",
+      "approvalRequired": false,
+      "dependencies": [
+        "CLN-002"
+      ],
+      "unresolvedDependencies": [
+        "CLN-002"
+      ],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 25,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "CLN-009",
+      "title": "Run real path consumer audit after moves for MCP/skills/Claude/Codex/Antigravity/VSCode/Git scripts/PWA/Drive references",
+      "category": "POST_CLEANUP",
+      "priority": "P1",
+      "status": "IMPLEMENTING",
+      "phase": "CLEANUP_SAFE_RECONCILIATION",
+      "approvalRequired": false,
+      "dependencies": [
+        "CLN-003"
+      ],
+      "unresolvedDependencies": [],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 4,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "CLN-010",
+      "title": "TITLE_REDACTED",
+      "category": "POST_CLEANUP",
+      "priority": "P0",
+      "status": "REJECTED",
+      "phase": "CLEANUP_SAFE_RECONCILIATION",
+      "approvalRequired": true,
+      "dependencies": [
+        "CLN-002"
+      ],
+      "unresolvedDependencies": [
+        "CLN-002"
+      ],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 1,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "CLN-011",
+      "title": "TITLE_REDACTED",
+      "category": "POST_CLEANUP",
+      "priority": "P1",
+      "status": "NOT_STARTED",
+      "phase": "CLEANUP_SAFE_RECONCILIATION",
+      "approvalRequired": false,
+      "dependencies": [
+        "CLN-004"
+      ],
+      "unresolvedDependencies": [
+        "CLN-004"
+      ],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 1,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "CLN-012",
+      "title": "TITLE_REDACTED",
+      "category": "POST_CLEANUP",
+      "priority": "P0",
+      "status": "NOT_STARTED",
+      "phase": "CLEANUP_SAFE_RECONCILIATION",
+      "approvalRequired": false,
+      "dependencies": [
+        "CLN-001"
+      ],
+      "unresolvedDependencies": [
+        "CLN-001"
+      ],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 12,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "MCP-REA-20261016",
+      "title": "TITLE_REDACTED",
+      "category": "MCP",
+      "priority": "P1",
+      "status": "IMPLEMENTING",
+      "phase": "ASSESS",
+      "approvalRequired": true,
+      "dependencies": [
+        "MCP-001"
+      ],
+      "unresolvedDependencies": [
+        "MCP-001"
+      ],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 19,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "SAVEY-001",
+      "title": "Validate existing SAVEY family finance app against approved-source design, canonical journal and family permissions",
+      "category": "INTEGRATION",
+      "priority": "P0",
+      "status": "EVALUATION",
+      "phase": "EXISTING_PRODUCT_VALIDATION",
+      "approvalRequired": false,
+      "dependencies": [],
+      "unresolvedDependencies": [],
+      "externalDependencyCount": 3,
+      "evidenceReferenceCount": 10,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "TAKY-MOBILE-001",
+      "title": "Central family login readiness and sign-in state in TAKY Mobile",
+      "category": "INTEGRATION",
+      "priority": "P0",
+      "status": "DISCOVERY",
+      "phase": "INTAKE",
+      "approvalRequired": false,
+      "dependencies": [],
+      "unresolvedDependencies": [],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 0,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "TAKY-ARCHI-GROW-001",
+      "title": "topoGenesis 기능 분해 및 ARCHI GROW 공간 그래프-매스 레플리카 통합",
+      "category": "ARCHITECTURE",
+      "priority": "P1",
+      "status": "IMPLEMENTING",
+      "phase": "IMPLEMENT",
+      "approvalRequired": true,
+      "dependencies": [],
+      "unresolvedDependencies": [],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 401,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "TAKY-001",
+      "title": "tstack nine agent skills source review and TAKY applicability",
+      "category": "SKILLS",
+      "priority": "P1",
+      "status": "IMPLEMENTING",
+      "phase": "IMPLEMENT",
+      "approvalRequired": false,
+      "dependencies": [],
+      "unresolvedDependencies": [],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 7,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "TAKY-LOG-IMPROVE-20261028-001",
+      "title": "Source-first review of Claude daily log improvement method and verification of existing TAKY event-to-outcome loop",
+      "category": "INTEGRATION",
+      "priority": "P1",
+      "status": "IMPLEMENTING",
+      "phase": "LOCAL_FUNCTION_IMPLEMENTED_REVIEW_PENDING",
+      "approvalRequired": false,
+      "dependencies": [],
+      "unresolvedDependencies": [],
+      "externalDependencyCount": 3,
+      "evidenceReferenceCount": 5,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "SRC-REVIEW-20261019-001",
+      "title": "Existing YouTube mixed-media original review and evidence-gate E2E",
+      "category": "SOURCE_REVIEW",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "phase": "SOURCE_REVIEW_IMPLEMENTATION_HOLD",
+      "approvalRequired": false,
+      "dependencies": [
+        "INT-001"
+      ],
+      "unresolvedDependencies": [
+        "INT-001"
+      ],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 12,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "SRC-REVIEW-20261029-002",
+      "title": "Existing HOLD: Oppadu SFX inline catalog source-grounded feasibility and E2E evidence",
+      "category": "SOURCE_REVIEW",
+      "priority": "P1",
+      "status": "EVALUATION",
+      "phase": "SOURCE_ORIGINAL_TECHNICAL_REVIEW",
+      "approvalRequired": false,
+      "dependencies": [],
+      "unresolvedDependencies": [],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 15,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "SRC-REVIEW-20261029-003",
+      "title": "9Router fallback guide original-source and security review",
+      "category": "SOURCE_REVIEW",
+      "priority": "P2",
+      "status": "EVALUATION",
+      "phase": "SOURCE_ORIGINAL_TECHNICAL_REVIEW",
+      "approvalRequired": false,
+      "dependencies": [],
+      "unresolvedDependencies": [],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 16,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "TAKY-002",
+      "title": "Naver news briefing source review and existing collector integration",
+      "category": "INTEGRATION",
+      "priority": "P1",
+      "status": "DISCOVERY",
+      "phase": "INTAKE",
+      "approvalRequired": false,
+      "dependencies": [],
+      "unresolvedDependencies": [],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 0,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "SRC-REVIEW-20261030-004",
+      "title": "SDK-Kim quote-rule experiment original analysis and deterministic arithmetic reproduction",
+      "category": "SOURCE_REVIEW",
+      "priority": "P2",
+      "status": "EVALUATION",
+      "phase": "SOURCE_ORIGINAL_REPRODUCTION",
+      "approvalRequired": false,
+      "dependencies": [],
+      "unresolvedDependencies": [],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 2,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "SRC-REVIEW-20261030-005",
+      "title": "Every AI existing 118-source corpus independent source-first review",
+      "category": "SOURCE_REVIEW",
+      "priority": "P2",
+      "status": "EVALUATION",
+      "phase": "INDEPENDENT_SOURCE_FIRST",
+      "approvalRequired": false,
+      "dependencies": [],
+      "unresolvedDependencies": [],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 5,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "TAKY-ARCHI-GROW-002",
+      "title": "건축 설계개요 통합 데이터 모델 및 Excel-A3-CAD-PPT 연동",
+      "category": "ARCHITECTURE",
+      "priority": "P1",
+      "status": "DISCOVERY",
+      "phase": "INTAKE",
+      "approvalRequired": false,
+      "dependencies": [],
+      "unresolvedDependencies": [],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 0,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "TAKY-003",
+      "title": "Personal AI command and macro layer for TAKY",
+      "category": "INTEGRATION",
+      "priority": "P1",
+      "status": "DISCOVERY",
+      "phase": "INTAKE",
+      "approvalRequired": false,
+      "dependencies": [],
+      "unresolvedDependencies": [],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 0,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "SRC-REVIEW-20261103-006",
+      "title": "SDK-Kim five newly captured guides — source-first review and reference acquisition inventory",
+      "category": "SOURCE_REVIEW",
+      "priority": "P2",
+      "status": "EVALUATION",
+      "phase": "SOURCE_FIRST_REVIEW_AND_LOCAL_POC",
+      "approvalRequired": false,
+      "dependencies": [],
+      "unresolvedDependencies": [],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 16,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "SRC-REVIEW-20261103-007",
+      "title": "Trendcore #070/#071 existing RAW — source-first review and binary-source graph E2E",
+      "category": "SOURCE_REVIEW",
+      "priority": "P2",
+      "status": "EVALUATION",
+      "phase": "SOURCE_FIRST_REVIEW_AND_BINARY_GRAPH_E2E",
+      "approvalRequired": false,
+      "dependencies": [],
+      "unresolvedDependencies": [],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 16,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "SRC-REVIEW-20261103-008",
+      "title": "UNDERWATCH existing user review — source-first analysis and manifest-bound HTML mining E2E",
+      "category": "SOURCE_REVIEW",
+      "priority": "P2",
+      "status": "EVALUATION",
+      "phase": "SOURCE_FIRST_REVIEW_AND_HTML_MINING",
+      "approvalRequired": false,
+      "dependencies": [],
+      "unresolvedDependencies": [],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 14,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "SRC-REVIEW-20261103-009",
+      "title": "Site Watch ten existing RAW pages — source-first triage and attachment-link inventory E2E",
+      "category": "SOURCE_REVIEW",
+      "priority": "P2",
+      "status": "EVALUATION",
+      "phase": "SOURCE_FIRST_TRIAGE_AND_LOCAL_ATTACHMENT_INVENTORY",
+      "approvalRequired": false,
+      "dependencies": [],
+      "unresolvedDependencies": [],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 112,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "SRC-REVIEW-20261103-010",
+      "title": "Digit.tv Instagram #DerjP9VgTfK and #Deri4MUAS8x — existing captions and complete carousel source-first review",
+      "category": "SOURCE_REVIEW",
+      "priority": "P2",
+      "status": "EVALUATION",
+      "phase": "SOURCE_FIRST_REVIEW_AND_MEDIA_EVIDENCE",
+      "approvalRequired": false,
+      "dependencies": [],
+      "unresolvedDependencies": [],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 37,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "SRC-REVIEW-20261103-011",
+      "title": "User-provided AI Delegation Loop Playbook — separate original HTML source-first review",
+      "category": "SOURCE_REVIEW",
+      "priority": "P2",
+      "status": "EVALUATION",
+      "phase": "SOURCE_FIRST_REVIEW_AND_TAKY_COMPARISON",
+      "approvalRequired": false,
+      "dependencies": [],
+      "unresolvedDependencies": [],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 20,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "SRC-REVIEW-20261104-001",
+      "title": "Four existing image-only learning PDFs — local OCR fallback and page-evidence E2E",
+      "category": "SOURCE_REVIEW",
+      "priority": "P2",
+      "status": "EVALUATION",
+      "phase": "LOCAL_OCR_FALLBACK_AND_SOURCE_FIRST_REVIEW",
+      "approvalRequired": false,
+      "dependencies": [],
+      "unresolvedDependencies": [],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 20,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "SRC-REVIEW-20261104-002",
+      "title": "Trendcore #072 MarkItDown guide — source-first review and mixed-page PDF router local E2E",
+      "category": "SOURCE_REVIEW",
+      "priority": "P2",
+      "status": "EVALUATION",
+      "phase": "GPT_SOURCE_REVIEW_FROZEN_CLAUDE_PENDING_LOCAL_ROUTER_CANDIDA",
+      "approvalRequired": false,
+      "dependencies": [],
+      "unresolvedDependencies": [],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 26,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "TAKY-004",
+      "title": "AI side-income evidence-driven pilot and TAKY system integration design",
+      "category": "INTEGRATION",
+      "priority": "P1",
+      "status": "EVALUATION",
+      "phase": "ADPOT_PREAPPROVAL_AND_PAID_DAANGN_RIGHTS_CONFIRMATION",
+      "approvalRequired": false,
+      "dependencies": [],
+      "unresolvedDependencies": [],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 15,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    },
+    {
+      "id": "SIL-001",
+      "title": "Side income independent automation lab: first genuine paid order evidence",
+      "category": "INTEGRATION",
+      "priority": "P1",
+      "status": "EVALUATION",
+      "phase": "OFFLINE_PILOT_VERIFIED_FIRST_SALE_UNPROVEN",
+      "approvalRequired": true,
+      "dependencies": [],
+      "unresolvedDependencies": [],
+      "externalDependencyCount": 0,
+      "evidenceReferenceCount": 1,
+      "outcomeVerifiedByIndependentReview": false,
+      "progressPercentVerified": null,
+      "projectAuthority": "BACKLOG_REGISTER_SOURCE_ONLY"
+    }
+  ],
+  "projects": [
+    {
+      "id": "TAKY",
+      "registered": "EVALUATION",
+      "current": "EVALUATION",
+      "signal": "BLOCKED_RECORDED",
+      "workCount": 10,
+      "historicalChats": 36,
+      "relayCandidates": 0,
+      "latestCodeAt": "2026-11-05T20:31:59+09:00",
+      "localTrackedWipObserved": true,
+      "observedRecoveryState": "NAMED_CANDIDATE_WITH_LOCAL_WIP_CONSUMER_QA_REQUIRED",
+      "recoveryNextAction": "VERIFY_REFERENCED_INPUT_REVISION_AND_PENDING_USER_GATES",
+      "currentWorkId": "INT-001",
+      "currentWorkRegistration": "CURRENT_DECLARED_REGISTERED",
+      "currentWorkPendingGates": 5,
+      "currentWorkSourceVerified": false,
+      "currentProjectionShaMatched": false,
+      "currentWorkIdRegistered": true,
+      "sourceReferenceCount": 7,
+      "outputReferenceCount": 6,
+      "pendingGateCount": 5,
+      "headEntrypointIntegrity": "NO_WORKTREE_HTML_ENTRYPOINT",
+      "headSourceParity": "NO_SOURCE_GUARD_OBSERVATION",
+      "headSourceDriftCount": null,
+      "headSourceMissingCount": null,
+      "headSourceUnversionedCount": null,
+      "runtimeAssetsChecked": null,
+      "runtimeAssetsMissing": null,
+      "runtimeAssetsUnversioned": null,
+      "headSourceBrowserE2EVerified": false,
+      "workRegistrationGap": true,
+      "triageStatus": "REGISTERED_WORK_REVIEW_REQUIRED",
+      "triageCounts": {
+        "paths": 154,
+        "tracked": 140,
+        "untracked": 14,
+        "conflicts": 0,
+        "exact_work_linked": 2,
+        "work_id_link_missing": 109,
+        "output_ref_missing": 152,
+        "intake_source_sha_bound": 43,
+        "intake_source_sha_drift": 7,
+        "current_declared_source": 1,
+        "backlog_evidence_referenced": 26,
+        "backlog_evidence_multi_task_refs": 15
+      }
+    },
+    {
+      "id": "TAKY-ASSETS",
+      "registered": "EVALUATION",
+      "current": "EVALUATION",
+      "signal": "NO_VERIFIED_ACTIVE_TASK",
+      "workCount": 0,
+      "historicalChats": 0,
+      "relayCandidates": 0,
+      "latestCodeAt": "2026-11-05T19:39:18+09:00",
+      "localTrackedWipObserved": false,
+      "observedRecoveryState": "NO_LOCAL_GIT_CHANGES_OBSERVED",
+      "recoveryNextAction": "INSPECT_EXISTING_RECEIPTS_BEFORE_STATUS_CHANGE",
+      "currentWorkId": "CLN-007",
+      "currentWorkRegistration": "CURRENT_DECLARED_REGISTERED",
+      "currentWorkPendingGates": 4,
+      "currentWorkSourceVerified": false,
+      "currentProjectionShaMatched": false,
+      "currentWorkIdRegistered": true,
+      "sourceReferenceCount": 3,
+      "outputReferenceCount": 2,
+      "pendingGateCount": 4,
+      "headEntrypointIntegrity": "NO_WORKTREE_HTML_ENTRYPOINT",
+      "headSourceParity": "NO_SOURCE_GUARD_OBSERVATION",
+      "headSourceDriftCount": null,
+      "headSourceMissingCount": null,
+      "headSourceUnversionedCount": null,
+      "runtimeAssetsChecked": null,
+      "runtimeAssetsMissing": null,
+      "runtimeAssetsUnversioned": null,
+      "headSourceBrowserE2EVerified": false,
+      "workRegistrationGap": false,
+      "triageStatus": "NO_CHANGES_OBSERVED",
+      "triageCounts": {
+        "paths": 0,
+        "tracked": 0,
+        "untracked": 0,
+        "conflicts": 0,
+        "exact_work_linked": 0,
+        "work_id_link_missing": 0,
+        "output_ref_missing": 0,
+        "intake_source_sha_bound": 0,
+        "intake_source_sha_drift": 0,
+        "current_declared_source": 0,
+        "backlog_evidence_referenced": 0,
+        "backlog_evidence_multi_task_refs": 0
+      }
+    },
+    {
+      "id": "TAKY-MOBILE",
+      "registered": "EVALUATION",
+      "current": "EVALUATION",
+      "signal": "LOCAL_CHANGES_NOT_VERIFIED",
+      "workCount": 0,
+      "historicalChats": 2,
+      "relayCandidates": 0,
+      "latestCodeAt": "2026-11-05T19:39:28+09:00",
+      "localTrackedWipObserved": true,
+      "observedRecoveryState": "NAMED_CANDIDATE_WITH_LOCAL_WIP_CONSUMER_QA_REQUIRED",
+      "recoveryNextAction": "VERIFY_REFERENCED_INPUT_REVISION_AND_PENDING_USER_GATES",
+      "currentWorkId": "INT-001",
+      "currentWorkRegistration": "CURRENT_DECLARED_REGISTERED",
+      "currentWorkPendingGates": 5,
+      "currentWorkSourceVerified": false,
+      "currentProjectionShaMatched": false,
+      "currentWorkIdRegistered": true,
+      "sourceReferenceCount": 6,
+      "outputReferenceCount": 7,
+      "pendingGateCount": 5,
+      "headEntrypointIntegrity": "HTML_ENTRYPOINT_MATCHES_HEAD",
+      "headSourceParity": "TRACKED_REACHABLE_SOURCES_MATCH_HEAD_NOT_BROWSER_PROVEN",
+      "headSourceDriftCount": 0,
+      "headSourceMissingCount": 0,
+      "headSourceUnversionedCount": 0,
+      "runtimeAssetsChecked": 9,
+      "runtimeAssetsMissing": 0,
+      "runtimeAssetsUnversioned": 0,
+      "headSourceBrowserE2EVerified": false,
+      "workRegistrationGap": true,
+      "triageStatus": "UNBOUND_CHANGES",
+      "triageCounts": {
+        "paths": 12,
+        "tracked": 5,
+        "untracked": 7,
+        "conflicts": 0,
+        "exact_work_linked": 0,
+        "work_id_link_missing": 10,
+        "output_ref_missing": 12,
+        "intake_source_sha_bound": 1,
+        "intake_source_sha_drift": 0,
+        "current_declared_source": 1,
+        "backlog_evidence_referenced": 2,
+        "backlog_evidence_multi_task_refs": 2
+      }
+    },
+    {
+      "id": "TAKY_ARCHI-GROW",
+      "registered": "EVALUATION",
+      "current": "EVALUATION",
+      "signal": "LOCAL_CHANGES_NOT_VERIFIED",
+      "workCount": 0,
+      "historicalChats": 4,
+      "relayCandidates": 0,
+      "latestCodeAt": "2026-10-16T14:41:02+09:00",
+      "localTrackedWipObserved": true,
+      "observedRecoveryState": "NAMED_CANDIDATE_WITH_LOCAL_WIP_CONSUMER_QA_REQUIRED",
+      "recoveryNextAction": "VERIFY_REFERENCED_INPUT_REVISION_AND_PENDING_USER_GATES",
+      "currentWorkId": "MCP-REA-20261016",
+      "currentWorkRegistration": "CURRENT_DECLARED_REGISTERED",
+      "currentWorkPendingGates": 7,
+      "currentWorkSourceVerified": false,
+      "currentProjectionShaMatched": false,
+      "currentWorkIdRegistered": true,
+      "sourceReferenceCount": 4,
+      "outputReferenceCount": 3,
+      "pendingGateCount": 7,
+      "headEntrypointIntegrity": "NO_WORKTREE_HTML_ENTRYPOINT",
+      "headSourceParity": "NO_SOURCE_GUARD_OBSERVATION",
+      "headSourceDriftCount": null,
+      "headSourceMissingCount": null,
+      "headSourceUnversionedCount": null,
+      "runtimeAssetsChecked": null,
+      "runtimeAssetsMissing": null,
+      "runtimeAssetsUnversioned": null,
+      "headSourceBrowserE2EVerified": false,
+      "workRegistrationGap": true,
+      "triageStatus": "UNBOUND_CHANGES",
+      "triageCounts": {
+        "paths": 7,
+        "tracked": 7,
+        "untracked": 0,
+        "conflicts": 0,
+        "exact_work_linked": 0,
+        "work_id_link_missing": 7,
+        "output_ref_missing": 7,
+        "intake_source_sha_bound": 0,
+        "intake_source_sha_drift": 0,
+        "current_declared_source": 0,
+        "backlog_evidence_referenced": 0,
+        "backlog_evidence_multi_task_refs": 0
+      }
+    },
+    {
+      "id": "READY-SET",
+      "registered": "EVALUATION",
+      "current": "EVALUATION",
+      "signal": "NO_VERIFIED_ACTIVE_TASK",
+      "workCount": 0,
+      "historicalChats": 8,
+      "relayCandidates": 0,
+      "latestCodeAt": "2026-11-05T22:33:07+09:00",
+      "localTrackedWipObserved": false,
+      "observedRecoveryState": "NO_LOCAL_GIT_CHANGES_OBSERVED",
+      "recoveryNextAction": "INSPECT_EXISTING_RECEIPTS_BEFORE_STATUS_CHANGE",
+      "currentWorkId": "FAMILY-DURABLE-001",
+      "currentWorkRegistration": "CURRENT_DECLARED_REGISTERED",
+      "currentWorkPendingGates": 5,
+      "currentWorkSourceVerified": false,
+      "currentProjectionShaMatched": false,
+      "currentWorkIdRegistered": true,
+      "sourceReferenceCount": 5,
+      "outputReferenceCount": 3,
+      "pendingGateCount": 5,
+      "headEntrypointIntegrity": "HTML_ENTRYPOINT_MATCHES_HEAD",
+      "headSourceParity": "TRACKED_REACHABLE_SOURCES_MATCH_HEAD_NOT_BROWSER_PROVEN",
+      "headSourceDriftCount": 0,
+      "headSourceMissingCount": 0,
+      "headSourceUnversionedCount": 0,
+      "runtimeAssetsChecked": 55,
+      "runtimeAssetsMissing": 0,
+      "runtimeAssetsUnversioned": 0,
+      "headSourceBrowserE2EVerified": false,
+      "workRegistrationGap": false,
+      "triageStatus": "NO_CHANGES_OBSERVED",
+      "triageCounts": {
+        "paths": 0,
+        "tracked": 0,
+        "untracked": 0,
+        "conflicts": 0,
+        "exact_work_linked": 0,
+        "work_id_link_missing": 0,
+        "output_ref_missing": 0,
+        "intake_source_sha_bound": 0,
+        "intake_source_sha_drift": 0,
+        "current_declared_source": 0,
+        "backlog_evidence_referenced": 0,
+        "backlog_evidence_multi_task_refs": 0
+      }
+    },
+    {
+      "id": "HIDE-SEEK",
+      "registered": "EVALUATION",
+      "current": "EVALUATION",
+      "signal": "LOCAL_CHANGES_NOT_VERIFIED",
+      "workCount": 0,
+      "historicalChats": 6,
+      "relayCandidates": 0,
+      "latestCodeAt": "2026-11-05T19:38:10+09:00",
+      "localTrackedWipObserved": true,
+      "observedRecoveryState": "NAMED_CANDIDATE_WITH_LOCAL_WIP_CONSUMER_QA_REQUIRED",
+      "recoveryNextAction": "VERIFY_REFERENCED_INPUT_REVISION_AND_PENDING_USER_GATES",
+      "currentWorkId": "FAMILY-DURABLE-001",
+      "currentWorkRegistration": "CURRENT_DECLARED_REGISTERED",
+      "currentWorkPendingGates": 6,
+      "currentWorkSourceVerified": false,
+      "currentProjectionShaMatched": false,
+      "currentWorkIdRegistered": true,
+      "sourceReferenceCount": 6,
+      "outputReferenceCount": 6,
+      "pendingGateCount": 6,
+      "headEntrypointIntegrity": "HTML_ENTRYPOINT_MATCHES_HEAD",
+      "headSourceParity": "TRACKED_REACHABLE_SOURCES_MATCH_HEAD_NOT_BROWSER_PROVEN",
+      "headSourceDriftCount": 0,
+      "headSourceMissingCount": 0,
+      "headSourceUnversionedCount": 0,
+      "runtimeAssetsChecked": 121,
+      "runtimeAssetsMissing": 0,
+      "runtimeAssetsUnversioned": 0,
+      "headSourceBrowserE2EVerified": false,
+      "workRegistrationGap": true,
+      "triageStatus": "UNBOUND_CHANGES",
+      "triageCounts": {
+        "paths": 4,
+        "tracked": 1,
+        "untracked": 3,
+        "conflicts": 0,
+        "exact_work_linked": 0,
+        "work_id_link_missing": 3,
+        "output_ref_missing": 4,
+        "intake_source_sha_bound": 1,
+        "intake_source_sha_drift": 0,
+        "current_declared_source": 0,
+        "backlog_evidence_referenced": 1,
+        "backlog_evidence_multi_task_refs": 0
+      }
+    },
+    {
+      "id": "PLAY-CAMP",
+      "registered": "EVALUATION",
+      "current": "EVALUATION",
+      "signal": "LOCAL_CHANGES_NOT_VERIFIED",
+      "workCount": 0,
+      "historicalChats": 0,
+      "relayCandidates": 0,
+      "latestCodeAt": "2026-11-05T19:51:59+09:00",
+      "localTrackedWipObserved": true,
+      "observedRecoveryState": "NAMED_CANDIDATE_WITH_LOCAL_WIP_CONSUMER_QA_REQUIRED",
+      "recoveryNextAction": "VERIFY_REFERENCED_INPUT_REVISION_AND_PENDING_USER_GATES",
+      "currentWorkId": "FAMILY-DURABLE-001",
+      "currentWorkRegistration": "CURRENT_DECLARED_REGISTERED",
+      "currentWorkPendingGates": 6,
+      "currentWorkSourceVerified": false,
+      "currentProjectionShaMatched": false,
+      "currentWorkIdRegistered": true,
+      "sourceReferenceCount": 6,
+      "outputReferenceCount": 5,
+      "pendingGateCount": 6,
+      "headEntrypointIntegrity": "HTML_ENTRYPOINT_MATCHES_HEAD",
+      "headSourceParity": "TRACKED_REACHABLE_SOURCES_MATCH_HEAD_NOT_BROWSER_PROVEN",
+      "headSourceDriftCount": 0,
+      "headSourceMissingCount": 0,
+      "headSourceUnversionedCount": 0,
+      "runtimeAssetsChecked": 0,
+      "runtimeAssetsMissing": 0,
+      "runtimeAssetsUnversioned": 0,
+      "headSourceBrowserE2EVerified": false,
+      "workRegistrationGap": true,
+      "triageStatus": "UNBOUND_CHANGES",
+      "triageCounts": {
+        "paths": 2,
+        "tracked": 2,
+        "untracked": 0,
+        "conflicts": 0,
+        "exact_work_linked": 0,
+        "work_id_link_missing": 2,
+        "output_ref_missing": 2,
+        "intake_source_sha_bound": 0,
+        "intake_source_sha_drift": 0,
+        "current_declared_source": 0,
+        "backlog_evidence_referenced": 1,
+        "backlog_evidence_multi_task_refs": 0
+      }
+    },
+    {
+      "id": "SNAP-POP",
+      "registered": "EVALUATION",
+      "current": "EVALUATION",
+      "signal": "NO_VERIFIED_ACTIVE_TASK",
+      "workCount": 0,
+      "historicalChats": 8,
+      "relayCandidates": 0,
+      "latestCodeAt": "2026-11-05T19:24:38+09:00",
+      "localTrackedWipObserved": false,
+      "observedRecoveryState": "NO_LOCAL_GIT_CHANGES_OBSERVED",
+      "recoveryNextAction": "INSPECT_EXISTING_RECEIPTS_BEFORE_STATUS_CHANGE",
+      "currentWorkId": "INT-002",
+      "currentWorkRegistration": "CURRENT_DECLARED_REGISTERED",
+      "currentWorkPendingGates": 4,
+      "currentWorkSourceVerified": false,
+      "currentProjectionShaMatched": false,
+      "currentWorkIdRegistered": true,
+      "sourceReferenceCount": 3,
+      "outputReferenceCount": 2,
+      "pendingGateCount": 4,
+      "headEntrypointIntegrity": "HTML_ENTRYPOINT_MATCHES_HEAD",
+      "headSourceParity": "TRACKED_REACHABLE_SOURCES_MATCH_HEAD_NOT_BROWSER_PROVEN",
+      "headSourceDriftCount": 0,
+      "headSourceMissingCount": 0,
+      "headSourceUnversionedCount": 0,
+      "runtimeAssetsChecked": 93,
+      "runtimeAssetsMissing": 0,
+      "runtimeAssetsUnversioned": 0,
+      "headSourceBrowserE2EVerified": false,
+      "workRegistrationGap": false,
+      "triageStatus": "NO_CHANGES_OBSERVED",
+      "triageCounts": {
+        "paths": 0,
+        "tracked": 0,
+        "untracked": 0,
+        "conflicts": 0,
+        "exact_work_linked": 0,
+        "work_id_link_missing": 0,
+        "output_ref_missing": 0,
+        "intake_source_sha_bound": 0,
+        "intake_source_sha_drift": 0,
+        "current_declared_source": 0,
+        "backlog_evidence_referenced": 0,
+        "backlog_evidence_multi_task_refs": 0
+      }
+    },
+    {
+      "id": "SAVEY",
+      "registered": "EVALUATION",
+      "current": "EVALUATION",
+      "signal": "LOCAL_CHANGES_NOT_VERIFIED",
+      "workCount": 0,
+      "historicalChats": 0,
+      "relayCandidates": 0,
+      "latestCodeAt": "2026-11-05T19:38:35+09:00",
+      "localTrackedWipObserved": true,
+      "observedRecoveryState": "NAMED_CANDIDATE_WITH_LOCAL_WIP_CONSUMER_QA_REQUIRED",
+      "recoveryNextAction": "VERIFY_REFERENCED_INPUT_REVISION_AND_PENDING_USER_GATES",
+      "currentWorkId": "SAVEY-001",
+      "currentWorkRegistration": "CURRENT_DECLARED_REGISTERED",
+      "currentWorkPendingGates": 7,
+      "currentWorkSourceVerified": false,
+      "currentProjectionShaMatched": false,
+      "currentWorkIdRegistered": true,
+      "sourceReferenceCount": 13,
+      "outputReferenceCount": 8,
+      "pendingGateCount": 7,
+      "headEntrypointIntegrity": "HTML_ENTRYPOINT_MATCHES_HEAD",
+      "headSourceParity": "TRACKED_REACHABLE_SOURCES_MATCH_HEAD_NOT_BROWSER_PROVEN",
+      "headSourceDriftCount": 0,
+      "headSourceMissingCount": 0,
+      "headSourceUnversionedCount": 0,
+      "runtimeAssetsChecked": 12,
+      "runtimeAssetsMissing": 0,
+      "runtimeAssetsUnversioned": 0,
+      "headSourceBrowserE2EVerified": false,
+      "workRegistrationGap": true,
+      "triageStatus": "UNBOUND_CHANGES",
+      "triageCounts": {
+        "paths": 24,
+        "tracked": 12,
+        "untracked": 12,
+        "conflicts": 0,
+        "exact_work_linked": 0,
+        "work_id_link_missing": 12,
+        "output_ref_missing": 24,
+        "intake_source_sha_bound": 8,
+        "intake_source_sha_drift": 0,
+        "current_declared_source": 8,
+        "backlog_evidence_referenced": 6,
+        "backlog_evidence_multi_task_refs": 4
+      }
+    }
+  ],
+  "work": [
+    {
+      "id": "TAKY-CHAT-1c7af512199c46538f0c45c0398590a7",
+      "project": "TAKY",
+      "title": "TAKY-CHAT-1c7af512199c46538f0c45c0398590a7",
+      "status": "OPEN",
+      "executor": "Codex",
+      "reviewer": "UNASSIGNED",
+      "receiptCount": 0,
+      "outputCount": 0,
+      "lastReceipt": "",
+      "verified": false
+    },
+    {
+      "id": "TAKY-CHAT-d039f1f2672a43a490dd52ef5eba50d8",
+      "project": "TAKY",
+      "title": "TAKY-CHAT-d039f1f2672a43a490dd52ef5eba50d8",
+      "status": "OPEN",
+      "executor": "Codex",
+      "reviewer": "UNASSIGNED",
+      "receiptCount": 3,
+      "outputCount": 0,
+      "lastReceipt": "",
+      "verified": false
+    },
+    {
+      "id": "TAKY-CHAT-e144169e3b204064936bc3b3c9baa1ba",
+      "project": "TAKY",
+      "title": "TAKY-CHAT-e144169e3b204064936bc3b3c9baa1ba",
+      "status": "REVIEW",
+      "executor": "Codex",
+      "reviewer": "UNASSIGNED",
+      "receiptCount": 3,
+      "outputCount": 1,
+      "lastReceipt": "",
+      "verified": false
+    },
+    {
+      "id": "TAKY-CHAT-db928af1e77c43b491a0427a40a61e50",
+      "project": "TAKY",
+      "title": "TAKY-CHAT-db928af1e77c43b491a0427a40a61e50",
+      "status": "BLOCKED",
+      "executor": "Claude",
+      "reviewer": "UNASSIGNED",
+      "receiptCount": 3,
+      "outputCount": 3,
+      "lastReceipt": "",
+      "verified": false
+    },
+    {
+      "id": "TAKY-CHAT-4aeecec4586b49c496b201cf871631a3",
+      "project": "TAKY",
+      "title": "TAKY-CHAT-4aeecec4586b49c496b201cf871631a3",
+      "status": "BLOCKED",
+      "executor": "Claude",
+      "reviewer": "UNASSIGNED",
+      "receiptCount": 2,
+      "outputCount": 1,
+      "lastReceipt": "",
+      "verified": false
+    },
+    {
+      "id": "TAKY-CHAT-79859d78bcd74f4a877f47be8f3a9e04",
+      "project": "TAKY",
+      "title": "TAKY-CHAT-79859d78bcd74f4a877f47be8f3a9e04",
+      "status": "REVIEW",
+      "executor": "Claude",
+      "reviewer": "Codex",
+      "receiptCount": 2,
+      "outputCount": 1,
+      "lastReceipt": "",
+      "verified": false
+    },
+    {
+      "id": "TAKY-CHAT-ea38cb096da1445c91abce0a2adfd8d3",
+      "project": "TAKY",
+      "title": "TAKY-CHAT-ea38cb096da1445c91abce0a2adfd8d3",
+      "status": "REVIEW",
+      "executor": "Codex",
+      "reviewer": "UNASSIGNED",
+      "receiptCount": 2,
+      "outputCount": 1,
+      "lastReceipt": "",
+      "verified": false
+    },
+    {
+      "id": "TAKY-CHAT-c044b7e070fa4644b141744e3c94f9fa",
+      "project": "TAKY",
+      "title": "TAKY-CHAT-c044b7e070fa4644b141744e3c94f9fa",
+      "status": "REVIEW",
+      "executor": "Codex",
+      "reviewer": "UNASSIGNED",
+      "receiptCount": 4,
+      "outputCount": 1,
+      "lastReceipt": "",
+      "verified": false
+    },
+    {
+      "id": "TAKY-CHAT-e4fc86b1a5614079bbe8d578a58cb708",
+      "project": "TAKY",
+      "title": "TAKY-CHAT-e4fc86b1a5614079bbe8d578a58cb708",
+      "status": "REVIEW",
+      "executor": "Codex",
+      "reviewer": "UNASSIGNED",
+      "receiptCount": 2,
+      "outputCount": 1,
+      "lastReceipt": "",
+      "verified": false
+    },
+    {
+      "id": "TAKY-CHAT-746ec2da2a0a4651bea832e681d7b9d6",
+      "project": "TAKY",
+      "title": "TAKY-CHAT-746ec2da2a0a4651bea832e681d7b9d6",
+      "status": "REVIEW",
+      "executor": "Codex",
+      "reviewer": "UNASSIGNED",
+      "receiptCount": 2,
+      "outputCount": 1,
+      "lastReceipt": "",
+      "verified": false
+    }
+  ],
+  "qa": {
+    "source": "LOCAL_SYNTHETIC_QA_RECEIPT_NOT_PRODUCTION",
+    "mode": "quick",
+    "finishedAt": "2026-11-05T11:30:56.948Z",
+    "verdict": "TESTS_PASS_WITH_CRITICAL_GAPS",
+    "sourceSha256": "817491de04ca211be33ef6f2e94494858ccf757fe8f01b19f0cae8d8cb81470b",
+    "passed": 19,
+    "failed": 0,
+    "blocked": 0,
+    "openGaps": 17,
+    "gaps": [
+      {
+        "id": "hide-hanja-canonical-learning-link",
+        "priority": "P0",
+        "area": "HIDE"
+      },
+      {
+        "id": "hide-device-local-ocr-ios-engine-real-photo",
+        "priority": "P0",
+        "area": "HIDE"
+      },
+      {
+        "id": "hide-six-subject-real-device-and-learning",
+        "priority": "P0",
+        "area": "HIDE/READY"
+      },
+      {
+        "id": "snap-expression-validity",
+        "priority": "P0",
+        "area": "SNAP"
+      },
+      {
+        "id": "cross-app-learning-achievement-evidence",
+        "priority": "P0",
+        "area": "HIDE/SNAP/PLAY"
+      },
+      {
+        "id": "visual-family-role-e2e",
+        "priority": "P0",
+        "area": "ALL"
+      },
+      {
+        "id": "ready-pointer-navigation-timeout",
+        "priority": "P0",
+        "area": "READY"
+      },
+      {
+        "id": "savey-cross-app-family-e2e",
+        "priority": "P0",
+        "area": "SAVEY"
+      },
+      {
+        "id": "mobile-legacy-ops-release-qa-auth-migration",
+        "priority": "P1",
+        "area": "TAKY-MOBILE"
+      },
+      {
+        "id": "administrator-qa-consumption",
+        "priority": "P0",
+        "area": "TAKY-MOBILE"
+      },
+      {
+        "id": "hide-snap-browser-e2e",
+        "priority": "P1",
+        "area": "HIDE/SNAP"
+      },
+      {
+        "id": "tablet-fold-audio-usability",
+        "priority": "P1",
+        "area": "PLAY-CAMP"
+      },
+      {
+        "id": "production-device-session",
+        "priority": "P1",
+        "area": "ALL"
+      },
+      {
+        "id": "multi-specialist-browser-stability",
+        "priority": "P0",
+        "area": "TAKY-MOBILE/READY"
+      },
+      {
+        "id": "hide-source-gap-link-real-source-coverage",
+        "priority": "P0",
+        "area": "HIDE"
+      },
+      {
+        "id": "hide-source-gap-user-0922-catch-scope",
+        "priority": "P1",
+        "area": "HIDE"
+      },
+      {
+        "id": "hide-source-gap-qa-not-parity",
+        "priority": "P1",
+        "area": "HIDE"
+      }
+    ],
+    "productionVerified": false,
+    "independentUserOutcomeVerified": false
+  },
+  "operator": {
+    "reason_guided": {
+      "state": "LAST_REASON_HANDOFF_PROVEN_BY_IMMUTABLE_RECEIPT",
+      "task_id": "INT-001",
+      "result_state": "LOCAL_SLICE_FINDINGS_NEED_ACTION",
+      "user_done": false,
+      "model_calls": 0
+    },
+    "reason_executor": {
+      "state": "HOLD_LIVE_EXECUTOR_SESSIONS_NOT_VISIBLE",
+      "claude_live": false,
+      "codex_live": false,
+      "bilateral_live": false,
+      "cli_shell_sessions": 2,
+      "model_started": false
+    },
+    "local_execution": {
+      "status": "REFRESHED_SHA_VERIFIED",
+      "observed_at": "2026-11-06T10:08:20.232642+00:00",
+      "age_hours": 0.26,
+      "stale": false,
+      "recent_actions": 0,
+      "local_ready": 0,
+      "dependency_wait": 9,
+      "slice_state": "NO_NEW_LOCAL_DIAGNOSTIC_WORK",
+      "completion_verified": false,
+      "source": "SCHEDULED_RECEIPT_NOT_LIVE_EXECUTION"
+    },
+    "collector": {
+      "status": "STALE_EVIDENCE_REBUILD_REQUIRED",
+      "observed_at": "2026-11-06T03:51:30.753891+00:00",
+      "age_hours": 6.54,
+      "stale": false,
+      "blockers": [
+        "CURRENT_NOTION_DIFFERS_FROM_TEN_STAGE_RECEIPT",
+        "LEARNING_NOT_INTEGRATED",
+        "NON_AUTHORITATIVE_CANDIDATE",
+        "PRODUCTION_NOT_RELEASED",
+        "SIEZEALL_REMOTE_INBOX_POLL_NOT_VERIFIED",
+        "UNEXTRACTED_RAW",
+        "WORK_OS_ARCHIVE_RECURSIVE_READBACK_OPEN"
+      ],
+      "candidate_counts": null,
+      "full_ten_stages_verified": false,
+      "source": "CANDIDATE_ONLY_NOT_LEARNING_OR_PUBLISH"
+    }
+  },
+  "modelLane": {
+    "status": "SIGNED_RUNTIME_READ_ONLY",
+    "activeEntries": 47,
+    "pendingNeverClaimed": 0,
+    "unknownOutcome": 5,
+    "callingOrClaimed": 0,
+    "independentReviewRouteHeld": false,
+    "heldReviewScopes": 0,
+    "releaseAutomatically": false,
+    "markModelCallsCompleted": false,
+    "newCallsAuthorized": false
+  },
+  "alerts": [
+    {
+      "kind": "WIP_TRIAGE_REGISTERED_WORK_REVIEW_REQUIRED",
+      "project": "TAKY",
+      "note": "tracked 140 / untracked 14 / conflicts 0 / work-link missing 109"
+    },
+    {
+      "kind": "UNLINKED_LOCAL_CHANGES",
+      "project": "TAKY-MOBILE",
+      "note": "12"
+    },
+    {
+      "kind": "WIP_TRIAGE_UNBOUND_CHANGES",
+      "project": "TAKY-MOBILE",
+      "note": "tracked 5 / untracked 7 / conflicts 0 / work-link missing 10"
+    },
+    {
+      "kind": "UNLINKED_LOCAL_CHANGES",
+      "project": "TAKY_ARCHI-GROW",
+      "note": "7"
+    },
+    {
+      "kind": "WIP_TRIAGE_UNBOUND_CHANGES",
+      "project": "TAKY_ARCHI-GROW",
+      "note": "tracked 7 / untracked 0 / conflicts 0 / work-link missing 7"
+    },
+    {
+      "kind": "OUTDATED_TEST_TARGET",
+      "project": "READY-SET",
+      "note": "Older v2 contract is not the active HTML boot; current entrypoint E2E and independent new contract must be used"
+    },
+    {
+      "kind": "UNLINKED_LOCAL_CHANGES",
+      "project": "HIDE-SEEK",
+      "note": "4"
+    },
+    {
+      "kind": "WIP_TRIAGE_UNBOUND_CHANGES",
+      "project": "HIDE-SEEK",
+      "note": "tracked 1 / untracked 3 / conflicts 0 / work-link missing 3"
+    },
+    {
+      "kind": "UNLINKED_LOCAL_CHANGES",
+      "project": "PLAY-CAMP",
+      "note": "2"
+    },
+    {
+      "kind": "WIP_TRIAGE_UNBOUND_CHANGES",
+      "project": "PLAY-CAMP",
+      "note": "tracked 2 / untracked 0 / conflicts 0 / work-link missing 2"
+    },
+    {
+      "kind": "UNLINKED_LOCAL_CHANGES",
+      "project": "SAVEY",
+      "note": "24"
+    },
+    {
+      "kind": "WIP_TRIAGE_UNBOUND_CHANGES",
+      "project": "SAVEY",
+      "note": "tracked 12 / untracked 12 / conflicts 0 / work-link missing 12"
+    },
+    {
+      "kind": "UNTRUSTED_SOURCE_RESULT",
+      "project": "PLAY_CAMP",
+      "note": "원본 부적격 결과 6건. 원문 재검증 필요"
+    },
+    {
+      "kind": "NOTION_POTENTIAL_DUPLICATE",
+      "project": "SOURCE_VAULT",
+      "note": "동일 URL 반복 요청 94개. 원본 개정 검토 필요"
+    }
+  ]
+}
