@@ -16,3 +16,9 @@
   for = "/team-game/*"
   [headers.values]
     Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/badges/art/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+    Access-Control-Allow-Origin = "*"

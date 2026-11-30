@@ -37,6 +37,8 @@ jobs:
         run: node tools/test-badge-source-key-register-endpoint.mjs
       - name: Validate central family functions (Drive family data, fake Google/Drive)
         run: node tools/test-central-functions.mjs
+      - name: Family badges endpoint
+        run: node tools/test-family-badges.mjs
       - name: Validate one sign-in per device and Ready -> app handoff
         run: |
           node tools/test-family-signin-device.mjs
