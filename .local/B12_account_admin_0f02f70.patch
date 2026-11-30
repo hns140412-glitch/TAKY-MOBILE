@@ -1,0 +1,228 @@
+--- a/netlify/functions/admin-session.mjs
++++ b/netlify/functions/admin-session.mjs
+@@ -1,31 +1,19 @@
+ import googleAuthLibrary from 'google-auth-library';
+-import {configured,validKey,adminCookie,logoutCookie,authorized,sameOrigin,respond} from './_admin-session.mjs';
++import {logoutCookie,sameOrigin,respond} from './_admin-session.mjs';
+ import {readCentralConfig} from './_central_host.mjs';
+ import {createDriveClient,createDriveMembershipProvider} from './_central_drive.mjs';
+ import {createDeviceTokens,deviceAwareOAuthClient,subjectVerifier} from './_family_device.mjs';
+-// Owner auto-admin (Taky 2026-11-22): a family sign-in whose members.json row is ACTIVE and has
+-// permissions ["TAKY_ADMIN"] opens the admin session without the access key.
+-export async function familyAdmin(credential,{config=readCentralConfig(),fetchImpl,oauth2Client}={}){
+- if(typeof credential!=='string'||credential.length<16||credential.length>8192||config.missing.length)return false;
+- try{
+-  const drive=createDriveClient({...config.drive,...(fetchImpl?{fetchImpl}:{})});
+-  const client=deviceAwareOAuthClient(oauth2Client||new googleAuthLibrary.OAuth2Client(),createDeviceTokens(config.ticketSecret));
+-  const sub=await subjectVerifier(client,config.clientIds)(credential);
+-  const rows=await createDriveMembershipProvider({drive,folderId:config.folderId})({provider:'GOOGLE_OIDC',subject:sub});
+-  return rows.some(r=>r.status==='ACTIVE'&&Array.isArray(r.permissions)&&r.permissions.includes('TAKY_ADMIN'));
+- }catch{return false}
++// Existing account and membership are the authority; no separate key or admin cookie grants access.
++export async function familyAdminDecision(credential,{config=readCentralConfig(),fetchImpl,oauth2Client}={}){
++ if(typeof credential!=='string'||credential.length<16||credential.length>8192)return {authorized:false,error:'FAMILY_LOGIN_REQUIRED',status:401};
++ if(config.missing.length)return {authorized:false,error:'ADMIN_ACCOUNT_CONFIG_UNAVAILABLE',status:503};
++ let sub;try{const client=deviceAwareOAuthClient(oauth2Client||new googleAuthLibrary.OAuth2Client(),createDeviceTokens(config.ticketSecret));sub=await subjectVerifier(client,config.clientIds)(credential)}catch{return {authorized:false,error:'ADMIN_ACCOUNT_AUTH_FAILED',status:401}}
++ try{const drive=createDriveClient({...config.drive,...(fetchImpl?{fetchImpl}:{})});const rows=await createDriveMembershipProvider({drive,folderId:config.folderId})({provider:'GOOGLE_OIDC',subject:sub});return rows.some(r=>r.status==='ACTIVE'&&Array.isArray(r.permissions)&&r.permissions.includes('TAKY_ADMIN'))?{authorized:true,status:200}:{authorized:false,error:'ADMIN_PERMISSION_DENIED',status:403}}catch{return {authorized:false,error:'ADMIN_MEMBERSHIP_UNAVAILABLE',status:503}}
+ }
++export async function familyAdmin(credential,options){return (await familyAdminDecision(credential,options)).authorized}
++export async function requestAdminDecision(request){const h=request.headers.get('authorization')||'';const m=h.match(/^Bearer ([^\s]+)$/);return familyAdminDecision(m?.[1]||'')}
+ export default async request=>{
+- if(request.method==='GET'){const ok=configured()&&authorized(request);
+-  // Rolling: a still-valid session is re-issued, so a device that keeps using admin never signs in again.
+-  return respond({ok:true,authorized:ok},200,ok?{'Set-Cookie':adminCookie()}:{});}
+- if(!['POST','DELETE'].includes(request.method))return respond({ok:false,error:'METHOD_NOT_ALLOWED'},405,{Allow:'GET, POST, DELETE'});
+- if(!sameOrigin(request))return respond({ok:false,error:'ORIGIN_DENIED'},403);
+- if(request.method==='DELETE')return respond({ok:true,authorized:false},200,{'Set-Cookie':logoutCookie()});
+- if(!configured())return respond({ok:false,error:'ADMIN_NOT_CONFIGURED'},503);
+- try{const body=await request.json();
+-  const ok=typeof body?.family_credential==='string'?await familyAdmin(body.family_credential):validKey(body?.key);
+-  if(!ok)return respond({ok:false,error:'ADMIN_AUTH_FAILED'},401);
+- return respond({ok:true,authorized:true},200,{'Set-Cookie':adminCookie()});}
+- catch{return respond({ok:false,error:'INVALID_REQUEST'},400)}
++ if(request.method==='GET'){const d=await requestAdminDecision(request);return respond({ok:d.authorized,authorized:d.authorized,...(d.error?{error:d.error}:{})},d.status)}
++ if(request.method==='DELETE'){if(!sameOrigin(request))return respond({ok:false,error:'ORIGIN_DENIED'},403);return respond({ok:true,authorized:false},200,{'Set-Cookie':logoutCookie()})}
++ return respond({ok:false,authorized:false,error:'ACCOUNT_LOGIN_REQUIRED'},405,{Allow:'GET, DELETE'});
+ };
+--- a/netlify/functions/admin-progress.mjs
++++ b/netlify/functions/admin-progress.mjs
+@@ -1,7 +1,8 @@
+-import {configured,authorized,adminEnv,respond} from './_admin-session.mjs';
++import {adminEnv,respond} from './_admin-session.mjs';
++import {requestAdminDecision} from './admin-session.mjs';
+ export default async request=>{
+  if(request.method!=='GET')return respond({ok:false,error:'METHOD_NOT_ALLOWED'},405,{Allow:'GET'});
+- if(!configured()||!authorized(request))return respond({ok:false,error:'ADMIN_AUTH_REQUIRED'},401);
++ const decision=await requestAdminDecision(request);if(!decision.authorized)return respond({ok:false,error:decision.error},decision.status);
+  const source=adminEnv('TAKY_ADMIN_PROGRESS_JSON');
+  if(!source)return respond({ok:false,error:'ADMIN_PROGRESS_NOT_CONFIGURED'},503);
+  if(source.length>180000)return respond({ok:false,error:'ADMIN_PROGRESS_TOO_LARGE'},503);
+--- a/src/admin-progress.mjs
++++ b/src/admin-progress.mjs
+@@ -1,11 +1,13 @@
+-// Workbench project + ChatGPT topic progress; admin cookie required at backend.
++// Existing family credential, revalidated by server per request. Never fall back to an old admin cookie.
+ const SESSION='/.netlify/functions/admin-session', DATA='/.netlify/functions/admin-progress';
+ async function getJSON(response){try{return await response.json()}catch{return null}}
+-export async function adminSession(){try{const r=await fetch(SESSION,{credentials:'same-origin',cache:'no-store'}),p=await getJSON(r);return {authorized:r.ok&&p?.authorized===true}}catch{return {authorized:false}}}
+-export async function adminLogin(key){try{const r=await fetch(SESSION,{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({key})}),p=await getJSON(r);return {authorized:r.ok&&p?.authorized===true,error:p?.error||null}}catch{return {authorized:false,error:'ADMIN_ENDPOINT_UNAVAILABLE'}}}
+-export async function adminFamilyLogin(family_credential){try{const r=await fetch(SESSION,{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({family_credential})}),p=await getJSON(r);return {authorized:r.ok&&p?.authorized===true}}catch{return {authorized:false}}}
++async function accountRequest(url,runtime=globalThis.TAKY_FAMILY_RUNTIME){try{if(!runtime||runtime!==globalThis.TAKY_FAMILY_RUNTIME)return {ok:false,error:'FAMILY_LOGIN_REQUIRED'};const token=await runtime.getToken();if(!token||runtime!==globalThis.TAKY_FAMILY_RUNTIME)return {ok:false,error:'FAMILY_LOGIN_REQUIRED'};const r=await fetch(url,{credentials:'omit',cache:'no-store',headers:{Authorization:'Bearer '+token}}),p=await getJSON(r);if(runtime!==globalThis.TAKY_FAMILY_RUNTIME)return {ok:false,error:'FAMILY_SESSION_CHANGED'};return r.ok&&p?.ok===true?p:{ok:false,error:p?.error||'ADMIN_ENDPOINT_UNAVAILABLE'}}catch{return {ok:false,error:'ADMIN_ENDPOINT_UNAVAILABLE'}}}
++export async function adminSession(runtime){const p=await accountRequest(SESSION,runtime);return {authorized:p.authorized===true,error:p.error||null}}
++// Old cached clients must not send a key or mint a separate session. Retain import compatibility only.
++export async function adminLogin(){return {authorized:false,error:'ACCOUNT_LOGIN_REQUIRED'}}
++export async function adminFamilyLogin(){return adminSession()}
+ export async function adminLogout(){try{await fetch(SESSION,{method:'DELETE',credentials:'same-origin',cache:'no-store'})}catch{}}
+-export async function readAdminProgress(){try{const r=await fetch(DATA,{credentials:'same-origin',cache:'no-store'}),p=await getJSON(r);if(!r.ok||p?.ok!==true)return {ok:false,error:p?.error||'ADMIN_DATA_UNAVAILABLE'};return p?.schema==='TAKY_MOBILE_ADMIN_PROGRESS_SNAPSHOT_V1'?p:{ok:false,error:'ADMIN_SCHEMA_MISMATCH'}}catch{return {ok:false,error:'ADMIN_DATA_UNAVAILABLE'}}}
++export async function readAdminProgress(runtime){const p=await accountRequest(DATA,runtime);if(!p.ok)return p;return p.schema==='TAKY_MOBILE_ADMIN_PROGRESS_SNAPSHOT_V1'?p:{ok:false,error:'ADMIN_SCHEMA_MISMATCH'}}
+ const label={BLOCKED:'차단',REVIEW:'검토',OPEN:'대기',IN_PROGRESS:'진행'};
+ const recoveryLabel={
+  LOCAL_WIP_OBSERVED_CURRENT_IDLE_REVIEW_REQUIRED:'CURRENT는 대기지만 로컬 변경 관측 · 작업 연결 필요',
+--- a/src/app.js
++++ b/src/app.js
+@@ -1,5 +1,5 @@
+ import { deriveOperations, renderOperationsStrip, renderOperationsConsole } from './admin-status.mjs';
+-import { adminSession, adminLogin, adminFamilyLogin, adminLogout, readAdminProgress, renderAdminProgress } from './admin-progress.mjs';
++import { adminSession, adminLogout, readAdminProgress, renderAdminProgress } from './admin-progress.mjs';
+ import { loadAppState, saveAppState } from './db.js';
+ import { mountFamilyHub } from './family-hub.mjs';
+ import { mountCharacterRequests } from './character-requests.mjs';
+@@ -122,6 +122,7 @@
+ let storageMode = null;
+ let cacheKeys = null;
+ let adminAuthorized=false;
++let adminRevision=0;
+ const ADMIN_TARGETS=new Set(["work","lab","trace","ops","admin"]);
+ 
+ const uuid = () => crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+@@ -561,41 +562,28 @@
+ function setAdminAccess(granted){
+   adminAuthorized=granted===true;
+   document.querySelectorAll('[data-admin-only]').forEach(e=>e.hidden=!adminAuthorized);
+-  document.getElementById('adminLoginBtn').textContent=adminAuthorized?'관리자 열기':'관리자 로그인';
++  const button=document.getElementById('adminLoginBtn');button.hidden=!adminAuthorized;button.textContent='관리';
++  if(!adminAuthorized){document.getElementById('adminProgress').replaceChildren();document.getElementById('adminProgressStatus').textContent='';}
+   if(!adminAuthorized&&document.querySelector('.screen.active[data-admin-only]'))activateScreen('taky');
+   renderApps();
+ }
++const adminErrors={ADMIN_ACCOUNT_CONFIG_UNAVAILABLE:'관리 권한 확인 서버 설정을 확인할 수 없습니다.',ADMIN_ACCOUNT_AUTH_FAILED:'계정 인증이 만료되었거나 확인되지 않았습니다.',ADMIN_MEMBERSHIP_UNAVAILABLE:'관리 권한 정보를 읽을 수 없습니다.',ADMIN_ENDPOINT_UNAVAILABLE:'관리 권한 확인 서버 연결 불가'};
++function adminNotice(error){const node=document.getElementById('adminAccessStatus');node.textContent=adminErrors[error]||'';node.hidden=!node.textContent;}
+ async function refreshAdminProgress(){
+-  if(!adminAuthorized)return;
+-  const status=document.getElementById('adminProgressStatus');
+-  status.textContent='관리자 관제 확인 중…';
+-  const value=await readAdminProgress();
+-  if(value.error==='ADMIN_AUTH_REQUIRED'){setAdminAccess(false);status.textContent='관리자 세션 만료';return}
+-  status.textContent=value.ok?'워크벤치 기준 · 조회 전용':'조회 제한: '+(value.error||'연결 불가');
+-  renderAdminProgress(document.getElementById('adminProgress'),value);
++  if(!adminAuthorized)return;const rev=adminRevision,runtime=globalThis.TAKY_FAMILY_RUNTIME;
++  const status=document.getElementById('adminProgressStatus');status.textContent='관리자 관제 확인 중…';
++  const value=await readAdminProgress(runtime);if(rev!==adminRevision||runtime!==globalThis.TAKY_FAMILY_RUNTIME||!adminAuthorized)return;
++  if(!value.ok&&['FAMILY_LOGIN_REQUIRED','FAMILY_SESSION_CHANGED','ADMIN_ACCOUNT_AUTH_FAILED','ADMIN_PERMISSION_DENIED','ADMIN_MEMBERSHIP_UNAVAILABLE','ADMIN_ACCOUNT_CONFIG_UNAVAILABLE','ADMIN_ENDPOINT_UNAVAILABLE'].includes(value.error)){setAdminAccess(false);adminNotice(value.error);return}
++  status.textContent=value.ok?'워크벤치 기준 · 조회 전용':'조회 제한: '+(value.error||'연결 불가');renderAdminProgress(document.getElementById('adminProgress'),value);
+ }
+ function bindAdminProgress(){
+-  const sheet=document.getElementById('adminLoginSheet'),key=document.getElementById('adminLoginKey'),error=document.getElementById('adminLoginError');
+-  const close=()=>{sheet.classList.add('hidden');key.value='';error.textContent=''};
+-  document.getElementById('adminLoginBtn').addEventListener('click',()=>{
+-    if(adminAuthorized){activateScreen('admin');refreshAdminProgress();return}
+-    sheet.classList.remove('hidden');key.focus();
+-  });
+-  document.getElementById('adminLoginBackdrop').addEventListener('click',close);
+-  document.getElementById('adminLoginCancelBtn').addEventListener('click',close);
+-  document.getElementById('adminLoginSubmitBtn').addEventListener('click',async()=>{
+-    if(!key.value.trim()){error.textContent='관리자 인증키를 입력하세요.';return}
+-    error.textContent='확인 중…';
+-    const response=await adminLogin(key.value.trim());
+-    if(!response.authorized){error.textContent='관리자 인증 실패 · '+(response.error||'');return}
+-    close();setAdminAccess(true);activateScreen('admin');await refreshAdminProgress();
+-  });
+-  key.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('adminLoginSubmitBtn').click()});
+-  document.getElementById('adminProgressRefreshBtn').insertAdjacentElement('afterend',document.getElementById('adminLogoutBtn'));
++  document.getElementById('adminLoginBtn').addEventListener('click',()=>{if(adminAuthorized){activateScreen('admin');void refreshAdminProgress()}});
+   document.getElementById('adminProgressRefreshBtn').addEventListener('click',refreshAdminProgress);
+-  document.getElementById('adminLogoutBtn').addEventListener('click',async()=>{await adminLogout();setAdminAccess(false)});
+-}
+-async function checkAdminSession(){const value=await adminSession();setAdminAccess(value.authorized);if(adminAuthorized)await refreshAdminProgress()}
++  document.getElementById('adminLogoutBtn').addEventListener('click',()=>activateScreen('taky'));
++  window.addEventListener('taky-central-auth-ready',()=>void checkAdminSession());
++  window.addEventListener('taky-central-auth-cleared',()=>{adminRevision++;setAdminAccess(false);adminNotice(null);void adminLogout()});
++}
++async function checkAdminSession(){const rev=++adminRevision,runtime=globalThis.TAKY_FAMILY_RUNTIME;setAdminAccess(false);adminNotice(null);if(!runtime)return;const value=await adminSession(runtime);if(rev!==adminRevision||runtime!==globalThis.TAKY_FAMILY_RUNTIME)return;setAdminAccess(value.authorized);if(adminAuthorized)await refreshAdminProgress();else adminNotice(value.error)}
+ 
+ function bindNavigation() {
+   document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => activateScreen(btn.dataset.target)));
+@@ -756,12 +744,6 @@
+   bindResume();
+   bindAdminProgress();
+   await checkAdminSession();
+-  // Owner auto-admin: Taky's own family sign-in opens admin without the access key.
+-  window.addEventListener('taky-central-auth-ready',async()=>{
+-    if(adminAuthorized)return;
+-    try{const token=await globalThis.TAKY_FAMILY_RUNTIME?.getToken?.();if(!token)return;
+-      const r=await adminFamilyLogin(token);if(r.authorized){setAdminAccess(true);await refreshAdminProgress()}}catch{}
+-  });
+   createFamilySignin().mount();
+   const refreshFamily=()=>{const hub=document.getElementById('familyHub');void mountFamilyHub(hub).catch(error=>console.warn('Family hub unavailable',String(error))).then(()=>mountCharacterRequests(hub)).catch(error=>console.warn('Character requests unavailable',String(error)));};
+   refreshFamily();
+--- a/index.html
++++ b/index.html
+@@ -17,7 +17,7 @@
+         <div class="brand">TAKY</div>
+         <div class="subtitle">Think Again, Keep Your Key.</div>
+       </div>
+-      <div class="admin-login-top"><button id="adminLoginBtn" class="status-chip" type="button">관리자 로그인</button><button id="statusBtn" class="status-chip">RUNTIME MVP</button></div>
++      <div class="admin-login-top"><button id="adminLoginBtn" class="status-chip" type="button" hidden>관리</button><button id="statusBtn" class="status-chip">RUNTIME MVP</button></div>
+     </header>
+ 
+     <main id="screen">
+@@ -35,6 +35,7 @@
+         </div>
+ 
+         <section id="operationsPanel" class="ops-panel" data-admin-only hidden aria-labelledby="opsTitle"><div class="eyebrow" id="opsTitle">ADMIN OPERATIONS · 미검증은 미검증으로 표시</div><div id="operationsList" aria-live="polite"></div></section>
++        <p id="adminAccessStatus" role="status" hidden></p>
+         <section id="familyHub" class="family-hub" aria-label="가족 연결 상태"><strong>가족 학습 연결</strong><span data-family-status>가족 세션 확인 중…</span><div id="familyLogin" class="family-login" aria-label="중앙 가족 로그인"><button id="familySignInBtn" class="family-member-choice" type="button" disabled>Google 가족 로그인</button><button id="familySignOutBtn" class="family-member-choice" type="button" hidden>가족 로그아웃</button><div id="familyGoogleTarget"></div><div id="familyChooseTarget" class="family-hub__members"></div><p id="familyLoginStatus" role="status">가족 계정 로그인은 기기 인증과 별도입니다.</p></div><div data-family-private hidden><div data-family-members></div><p data-family-detail role="status"></p><section class="family-learning" data-family-learning aria-label="중앙 학습 관찰 기록"><strong>중앙 학습 기록</strong><p data-family-learning-status role="status">구성원 선택 후 확인</p><ul data-family-learning-list></ul></section><section class="family-requests" data-character-requests hidden aria-label="캐릭터 신청"><strong>캐릭터 신청</strong><p data-character-requests-status role="status"></p><div data-character-requests-list></div></section><p data-family-savey></p></div></section>
+         <section class="hub-section" aria-labelledby="myAppsTitle">
+           <div class="hub-head">
+@@ -96,7 +97,7 @@
+           <button id="adminProgressRefreshBtn" class="small-btn" type="button">새로고침</button></div>
+         <p class="ops-boundary">관리자 전용 · 프로젝트/주제/WORK_ID/AI 실행·검증 상태를 원자료와 구분해 표시합니다.</p>
+         <div id="adminProgressStatus" role="status"></div><div id="adminProgress" aria-live="polite"></div>
+-        <button id="adminLogoutBtn" class="small-btn" type="button">관리자 로그아웃</button>
++        <button id="adminLogoutBtn" class="small-btn" type="button">관리 닫기</button>
+       </section>
+ 
+       <section class="screen" data-screen="trace" data-admin-only hidden>
+@@ -144,16 +145,6 @@
+     </div>
+   </div>
+ 
+-  <div id="adminLoginSheet" class="sheet hidden" role="dialog" aria-modal="true" aria-label="관리자 인증">
+-    <div id="adminLoginBackdrop" class="sheet-backdrop"></div>
+-    <div class="sheet-panel auth-panel"><div class="sheet-handle"></div><div class="sheet-title">관리자 인증</div>
+-      <p>기기 인증과 별개로 관리자 권한을 확인합니다.</p>
+-      <input id="adminLoginKey" class="auth-input" type="password" autocomplete="off" placeholder="관리자 인증키" />
+-      <p id="adminLoginError" role="alert"></p>
+-      <div class="auth-actions"><button id="adminLoginCancelBtn" class="quick" type="button">취소</button>
+-        <button id="adminLoginSubmitBtn" class="send-btn" type="button">인증</button></div>
+-    </div>
+-  </div>
+   <input id="resumeFileInput" type="file" accept=".md,text/markdown" hidden />
+   <script type="module" src="./src/app.js"></script>
+ </body>
+--- a/sw.js
++++ b/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE='taky-mobile-mvp-v10-team-game';
++const CACHE='taky-mobile-b12-account-admin-local-candidate';
+ const ASSETS=[
+   './',
+   './index.html',
+@@ -11,6 +11,7 @@
+   './src/handoff.js',
+   './src/execution.mjs',
+   './src/admin-status.mjs',
++  './src/admin-progress.mjs',
+   './src/release-status.mjs',
+   './manifest.webmanifest'
+ ];

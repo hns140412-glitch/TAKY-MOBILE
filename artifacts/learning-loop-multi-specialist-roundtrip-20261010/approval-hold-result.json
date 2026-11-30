@@ -9,24 +9,24 @@
     },
     "mobile_work_created": true,
     "mobile_dispatched": {
-      "workId": "learning-loop-1793534730768-9651eb",
+      "workId": "learning-loop-1794744246629-1c422e",
       "targets": 3
     },
     "ready_session": {
-      "session_id": "s_1793534732851",
+      "session_id": "s_1794744248560",
       "tasks": [
         {
-          "id": "task_s_1793534732851_1",
+          "id": "task_s_1794744248560_1",
           "label": "영어 · 단어 apple 1개",
           "suggested_app": "hide-seek"
         },
         {
-          "id": "task_s_1793534732851_2",
+          "id": "task_s_1794744248560_2",
           "label": "영어 · 문장 표현 1개",
           "suggested_app": "snap-pop"
         },
         {
-          "id": "task_s_1793534732851_3",
+          "id": "task_s_1794744248560_3",
           "label": "영어 · CVC 소리 1개",
           "suggested_app": "play-camp"
         }

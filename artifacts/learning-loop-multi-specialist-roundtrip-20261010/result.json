@@ -9,36 +9,54 @@
     },
     "mobile_work_created": true,
     "mobile_dispatched": {
-      "workId": "learning-loop-1792745792545-daee45",
+      "workId": "learning-loop-1795953894941-fe0448",
       "targets": 3
     },
     "ready_session": {
-      "session_id": "s_1792745794741",
+      "session_id": "s_1795953896956",
       "tasks": [
         {
-          "id": "task_s_1792745794741_1",
+          "id": "task_s_1795953896956_1",
           "label": "영어 · 단어 apple 1개",
           "suggested_app": "hide-seek"
         },
         {
-          "id": "task_s_1792745794741_2",
+          "id": "task_s_1795953896956_2",
           "label": "영어 · 문장 표현 1개",
           "suggested_app": "snap-pop"
         },
         {
-          "id": "task_s_1792745794741_3",
+          "id": "task_s_1795953896956_3",
           "label": "영어 · CVC 소리 1개",
           "suggested_app": "play-camp"
         }
       ]
     },
     "hide_done": true,
-    "snap_done": true
+    "snap_done": true,
+    "play_unapproved_guard": {
+      "linked": true,
+      "completed": false,
+      "submittedEvidence": 0,
+      "returnState": "PARTIAL",
+      "screenMessage": "글자를 눈으로 이어 봤어요. 소리 학습 발견은 승인 음원을 끝까지 들은 뒤 기록해요.",
+      "readyHold": {
+        "tasks": [
+          "COMPLETED",
+          "COMPLETED",
+          "PARTIAL"
+        ],
+        "origin": null,
+        "taskState": null
+      },
+      "sourceStatus": "DEV_PLACEHOLDER"
+    }
   },
   "gaps": [],
   "errors": [
-    "HTTP_404:http://127.0.0.1:4350/__taky_qa_summary",
-    "HTTP_404:http://127.0.0.1:4350/__taky_qa_summary",
-    "page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"domcontentloaded\"\n  navigated to \"http://127.0.0.1:4331/?session_id=s_1792745794741&goal_id=goal_1792745794743_7klvl5&task_id=task_s_1792745794741_3&lap_id=lap_1792745800318_p9jllh&return_target=http%3A%2F%2F127.0.0.1%3A4351%2F%3Fhide_target%3Dhttp%253A%252F%252F127.0.0.1%253A4352%26snap_target%3Dhttp%253A%252F%252F127.0.0.1%253A4321%26play_camp_target%3Dhttp%253A%252F%252F127.0.0.1%253A4331%26taky_mobile_return_target%3Dhttp%253A%252F%252F127.0.0.1%253A4350%252F%253Fready_target%253Dhttp%25253A%25252F%25252F127.0.0.1%25253A4351%2526hide_target%253Dhttp%25253A%25252F%25252F127.0.0.1%25253A4352%2526snap_target%253Dhttp%25253A%25252F%25252F127.0.0.1%25253A4321%2526play_camp_target%253Dhttp%25253A%25252F%25252F127.0.0.1%25253A4331%26taky_mobile_work_id%3Dlearning-loop-1792745792545-daee45%26taky_mobile_nonce%3Dcb03a673-5a2f-4ac7-8358-e8a573133a02&continuity_version=1&state_owner=ready-set&child_id=mobile-multi-child&school_stage=E5&subject=%EC%98%81%EC%96%B4&timer_context=%7B%22version%22%3A1%2C%22owner%22%3A%22ready-set%22%2C%22startAt%22%3A1792745794741%2C%22targetMs%22%3Anull%2C%22targetAt%22%3Anull%2C%22pausedAt%22%3Anull%2C%22continuity%22%3A%7B%22version%22%3A1%2C%22owner%22%3A%22ready-set%22%2C%22provenance%22%3A%22READY_RUNTIME%22%2C%22intervals%22%3A%5B%5D%2C%22legacyExcludedMs%22%3A0%2C%22legacyIssueMs%22%3A0%2C%22legacySystemWaitMs%22%3A0%7D%2C%22issueState%22%3Anull%2C%22systemWaitState%22%3Anull%7D&paused_ms=0&pause_intervals=%5B%5D&issue_state=null&system_wait_state=null&snap_target=http%3A%2F%2F127.0.0.1%3A4321&target_time_ms=0&session_start_at=1792745794741&issue_ms=0&from_app=ready-set\"\n============================================================\n    at D:\\Git PWA\\TAKY-MOBILE\\tests\\learning-loop-multi-specialist-roundtrip-e2e.cjs:294:13"
+    "HTTP_403:https://accounts.google.com/gsi/button?type=standard&theme=outline&size=large&text=signin_with&shape=pill&logo_alignment=left&width=330&is_fedcm_supported=true&client_id=15791067602-lvao9ohkbj3l5s3clbfb9n106uqssaol.apps.googleusercontent.com&iframe_id=gsi_897010_452504&cas=c8nIOzQNWZBnJYs197KPqe15%2F6ROHbnTboH%2BF7G2sS0",
+    "HTTP_403:https://accounts.google.com/gsi/button?type=standard&theme=outline&size=large&text=signin_with&shape=pill&logo_alignment=left&width=330&is_fedcm_supported=true&client_id=15791067602-lvao9ohkbj3l5s3clbfb9n106uqssaol.apps.googleusercontent.com&iframe_id=gsi_899014_635594&cas=L10SZnGB4k2RUxL8yFfEyu2PwRWuiCpZ2H%2FdmPJhYkg",
+    "HTTP_403:https://accounts.google.com/gsi/button?type=standard&theme=outline&size=large&text=signin_with&shape=pill&logo_alignment=left&width=330&is_fedcm_supported=true&client_id=15791067602-lvao9ohkbj3l5s3clbfb9n106uqssaol.apps.googleusercontent.com&iframe_id=gsi_906788_410269&cas=sCLJwV0nkjjwuMMLwk498kousVEu3O2kQedXxWCuMwk",
+    "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#completeBtn')\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"complete\" id=\"completeBtn\">세션 종료</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <span id=\"takyAccountAuthStatus\">Google 계정 연결을 준비하고 있어요.</span> from <section aria-live=\"polite\" id=\"takyAccountAuthHost\">…</section> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <span id=\"takyAccountAuthStatus\">Google 계정으로 로그인해 주세요.</span> from <section aria-live=\"polite\" id=\"takyAccountAuthHost\">…</section> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"nsm7Bb-HzV7m-LgbsSe-bN97Pc-sM5MNb \">…</div> from <section aria-live=\"polite\" id=\"takyAccountAuthHost\">…</section> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m    13 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <span id=\"takyAccountAuthStatus\">Google 계정으로 로그인해 주세요.</span> from <section aria-live=\"polite\" id=\"takyAccountAuthHost\">…</section> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <span id=\"takyAccountAuthStatus\">Google 계정으로 로그인해 주세요.</span> from <section aria-live=\"polite\" id=\"takyAccountAuthHost\">…</section> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <span id=\"takyAccountAuthStatus\">Google 계정으로 로그인해 주세요.</span> from <section aria-live=\"polite\" id=\"takyAccountAuthHost\">…</section> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"nsm7Bb-HzV7m-LgbsSe-bN97Pc-sM5MNb \">…</div> from <section aria-live=\"polite\" id=\"takyAccountAuthHost\">…</section> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <span id=\"takyAccountAuthStatus\">Google 계정으로 로그인해 주세요.</span> from <section aria-live=\"polite\" id=\"takyAccountAuthHost\">…</section> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\n    at D:\\Git PWA\\TAKY-MOBILE\\tests\\learning-loop-multi-specialist-roundtrip-e2e.cjs:338:39"
   ]
 }
