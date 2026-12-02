@@ -76,8 +76,8 @@ const APPS = [
     aliases:['플레이캠프','플레이 캠프','play camp'],
     url:'https://play-camp-taky.netlify.app',
     netlifySite:'play-camp-taky',
-    status:'ACCESS_RESTRICTED',
-    note:'태블릿 수련 캠프 · Netlify 운영자 인증 필요',
+    status:'LINKED',
+    note:'태블릿 수련 캠프',
   },
   {
     id:'savey',
@@ -86,8 +86,8 @@ const APPS = [
     aliases:['세이비','savey'],
     url:'https://savey-taky.netlify.app',
     netlifySite:'savey-taky',
-    status:'ACCESS_RESTRICTED',
-    note:'가족 전용 가계부 · Netlify 로그인 필요 · 가족 금융 인증 연결 검증 중',
+    status:'LINKED',
+    note:'우리 가족 가계부 · 가족 로그인으로 열려요',
   },
   {
     id:'team-game',
