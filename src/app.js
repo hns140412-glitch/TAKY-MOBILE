@@ -157,7 +157,7 @@ function renderApps() {
       <article class="app-card ${linked || viaReady ? 'linked' : 'pending'}">
         <div class="app-card-top">
           <div class="app-mark">${esc(app.short)}</div>
-          <span class="app-state">${restricted ? 'Netlify 인증 필요' : linked ? 'URL 등록' : viaReady ? 'Ready 경유' : '연결 대기'}</span>
+          ${adminAuthorized ? `<span class="app-state">${restricted ? 'Netlify 인증 필요' : linked ? 'URL 등록' : viaReady ? 'Ready 경유' : '연결 대기'}</span>` : (linked || viaReady ? '' : '<span class="app-state">준비 중</span>')}
         </div>
         <h3>${esc(app.name)}</h3>
         <p>${esc(app.note)}</p>

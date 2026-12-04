@@ -254,6 +254,13 @@
     .lobby, .result { grid-template-columns: 1fr; } .packs { grid-template-columns: 1fr; } .rgrid { grid-template-columns: repeat(2, 1fr); }
     .lane { grid-template-columns: 120px 1fr 64px; } .intro .mid { grid-template-columns: 1fr; }
   }
+  /* 12/04 case-gap M3: phone width keeps Korean words whole and gives pack text the full width */
+  .setup h1, .pack h2, .pack p, .lead { word-break: keep-all; } .nw { white-space: nowrap; }
+  @media (max-width: 520px) {
+    .pack { grid-template-columns: 1fr; padding: 24px 18px 18px; }
+    .pack .art { justify-self: end; margin: -4px -4px 0 0; }
+    .pack .art .ava { max-height: 92px; width: auto; }
+  }
 </style>
 </head>
 <body>
@@ -315,7 +322,7 @@ function renderSetup() {
   const crewArt = [3, 11, 19].map((n, i) => `<img class="ava" src="art/crew/${String(n).padStart(2, '0')}.webp" alt="" style="height:${[118, 132, 112][i]}px">`).join('');
   const embArt = [['#FF7A59', '번'], ['#3E7BFA', '파'], ['#9B5DE5', '별']].map(([c, ch]) => `<span class="emb" style="width:64px;height:64px;font-size:30px;background:${c};color:${UI.inkOn(c)}">${ch}</span>`).join('');
   main.innerHTML = `<section class="screen setup"><div class="box">
-    <h1 class="display">큰 화면 하나, 폰 여러 대<br>팀으로 같이 놀아요</h1>
+    <h1 class="display">큰 화면 하나, <span class="nw">폰 여러 대</span><br>팀으로 같이 놀아요</h1>
     <p class="lead">팀마다 폰 한 대로 QR을 찍으면 바로 들어와요. 점수와 순위는 화면이 알아서 세요.</p>
     <div class="packs">
       <button class="pack panel" data-pack="learn"><div><h2 class="display">학습 팩 · 탐험대</h2><p>초성 낱말, 영어 짝꿍, 한자 뜻 찾기처럼 배운 것을 꺼내 쓰는 미션에 몸·반응·퍼즐 놀이를 섞었어요. 팀마다 탐험 크루 대원이 함께 뛰어요.</p><div class="tags"><span class="chip">가족 거실</span><span class="chip">교실</span><span class="chip">미션 30종</span></div></div><div class="art">${crewArt}</div><span class="btn cta go">탐험 시작</span></button>
