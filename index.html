@@ -17,7 +17,7 @@
         <div class="brand">TAKY</div>
         <div class="subtitle">Think Again, Keep Your Key.</div>
       </div>
-      <div class="admin-login-top"><button id="adminLoginBtn" class="status-chip" type="button">관리자 로그인</button><button id="statusBtn" class="status-chip">RUNTIME MVP</button></div>
+      <div class="admin-login-top"><button id="adminLoginBtn" class="status-chip" type="button">관리자 로그인</button><button id="statusBtn" class="status-chip" data-admin-only hidden>RUNTIME MVP</button></div>
     </header>
 
     <main id="screen">
@@ -42,7 +42,7 @@
               <div class="eyebrow">MY APPS</div>
               <h2 id="myAppsTitle" class="hub-title">앱 바로가기</h2>
             </div>
-            <div id="appSummary" class="mini-status">확인 중</div>
+            <div id="appSummary" class="mini-status" data-admin-only hidden>확인 중</div>
           </div>
           <div id="appGrid" class="app-grid"></div>
         </section>
